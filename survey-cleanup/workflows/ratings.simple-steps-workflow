@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "ratings",
+  "name": "Ratings",
+  "meta": {},
+  "steps": [
+    {
+      "name": "responses",
+      "expression": "load_table(path=\"data/responses.csv\")"
+    },
+    {
+      "name": "unique",
+      "expression": "mod.distinct(columns=[\"respondent\"])(wf[\"responses\"])"
+    },
+    {
+      "name": "rating_columns",
+      "expression": "mod.select(columns=[\"respondent\", \"ease\", \"speed\", \"support\"])(wf[\"unique\"])"
+    },
+    {
+      "name": "long",
+      "expression": "unpivot(wf[\"rating_columns\"], keep=[\"respondent\"], names_to=\"question\", values_to=\"answer\")"
+    },
+    {
+      "name": "scored",
+      "expression": "read_rating[mod.assign(), mod.name(\"rating\")](wf[\"long\"])"
+    },
+    {
+      "name": "per_question",
+      "expression": "average[mod.collapse(by=\"question\"), mod.name(\"average\")](values=wf[\"scored\"][\"rating\"])"
+    },
+    {
+      "name": "chart",
+      "expression": "bar_chart[mod.pipe()](wf[\"per_question\"], x=\"question\", y=\"average\")"
+    }
+  ]
+}

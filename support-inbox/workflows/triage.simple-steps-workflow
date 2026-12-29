@@ -1,0 +1,40 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "triage",
+  "name": "Triage",
+  "meta": {},
+  "resources": {
+    "house_model": {
+      "source": "loaded",
+      "type": "KeywordModel",
+      "overrides": {}
+    }
+  },
+  "steps": [
+    {
+      "name": "tickets",
+      "expression": "load_table(path=\"data/tickets.csv\")"
+    },
+    {
+      "name": "with_topic",
+      "expression": "topic_of[mod.assign(), mod.name(\"topic\")](wf[\"tickets\"], model=res[\"house_model\"])"
+    },
+    {
+      "name": "with_urgency",
+      "expression": "is_urgent[mod.assign(), mod.name(\"urgent\")](wf[\"with_topic\"])"
+    },
+    {
+      "name": "urgent_first",
+      "expression": "mod.sort(by=\"urgent\", ascending=False)(wf[\"with_urgency\"])"
+    },
+    {
+      "name": "urgent_only",
+      "expression": "is_urgent[mod.filter()](wf[\"with_topic\"])"
+    },
+    {
+      "name": "per_topic",
+      "expression": "wf[\"with_topic\"][\"ticket_id\"].count(by=\"topic\")"
+    }
+  ]
+}

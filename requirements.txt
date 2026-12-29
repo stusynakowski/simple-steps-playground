@@ -1,0 +1,3 @@
+# The newest work, core 2.0 included, is on this branch; main still has core 1.x,
+# which can't open these workflows. Change it to main once the branch is merged.
+simple-steps[media] @ git+https://github.com/stusynakowski/Simple_Steps.git@function-data-ui

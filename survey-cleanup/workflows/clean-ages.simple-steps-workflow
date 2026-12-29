@@ -1,0 +1,33 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "clean-ages",
+  "name": "Clean ages",
+  "meta": {},
+  "steps": [
+    {
+      "name": "responses",
+      "expression": "load_table(path=\"data/responses.csv\")"
+    },
+    {
+      "name": "unique",
+      "expression": "mod.distinct(columns=[\"respondent\"])(wf[\"responses\"])"
+    },
+    {
+      "name": "strict",
+      "expression": "read_age[mod.map(), mod.name(\"age_years\"), mod.try_except()](wf[\"unique\"])"
+    },
+    {
+      "name": "with_age",
+      "expression": "read_age[mod.assign(), mod.name(\"age_years\"), mod.try_except(default=None)](wf[\"unique\"])"
+    },
+    {
+      "name": "grouped",
+      "expression": "age_group[mod.assign(), mod.name(\"group\")](wf[\"with_age\"])"
+    },
+    {
+      "name": "per_group",
+      "expression": "wf[\"grouped\"][\"respondent\"].count(by=\"group\")"
+    }
+  ]
+}

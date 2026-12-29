@@ -1,0 +1,33 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "fix-me",
+  "name": "Fix me",
+  "meta": {},
+  "steps": [
+    {
+      "name": "customers",
+      "expression": "load_table(path=\"data/customers.csv\")"
+    },
+    {
+      "name": "typo_in_tool",
+      "expression": "slow_greting[mod.map()](wf[\"customers\"])"
+    },
+    {
+      "name": "typo_in_step",
+      "expression": "slow_greeting[mod.map()](wf[\"customer\"], seconds=0)"
+    },
+    {
+      "name": "missing_column",
+      "expression": "mod.select(columns=[\"city\"])(wf[\"customers\"])"
+    },
+    {
+      "name": "nothing_to_give",
+      "expression": "shipping_label[mod.map()](wf[\"customers\"])"
+    },
+    {
+      "name": "no_retries_given",
+      "expression": "look_up_city[mod.map(), mod.retry()](wf[\"customers\"])"
+    }
+  ]
+}

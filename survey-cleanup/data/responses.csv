@@ -1,0 +1,11 @@
+respondent,age,tools_used,ease,speed,support
+R01,34,Excel; Python,4/5,5,great
+R02, 41 ,excel,3,4 out of 5,ok
+R03,n/a,Tableau;Excel,5/5,5/5,great
+R04,forty,Python ; R,2,ok,poor
+R05,29,,4,3/5,good
+R05,29,,4,3/5,good
+R06,52 years,Excel;Power BI,great,4,good
+R07,38,python;SQL;Excel,5,2,ok
+R08,203,R,1/5,poor,1
+R09,27,SQL,4 out of 5,good,5

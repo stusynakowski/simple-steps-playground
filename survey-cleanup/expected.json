@@ -1,0 +1,1624 @@
+{
+ "clean-ages": {
+  "responses": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "age",
+    "tools_used",
+    "ease",
+    "speed",
+    "support"
+   ],
+   "rows": [
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great"
+    ],
+    [
+     "R02",
+     " 41 ",
+     "excel",
+     "3",
+     "4 out of 5",
+     "ok"
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great"
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor"
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good"
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good"
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok"
+    ],
+    [
+     "R08",
+     "203",
+     "R",
+     "1/5",
+     "poor",
+     "1"
+    ],
+    [
+     "R09",
+     "27",
+     "SQL",
+     "4 out of 5",
+     "good",
+     "5"
+    ]
+   ]
+  },
+  "unique": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "age",
+    "tools_used",
+    "ease",
+    "speed",
+    "support"
+   ],
+   "rows": [
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great"
+    ],
+    [
+     "R02",
+     " 41 ",
+     "excel",
+     "3",
+     "4 out of 5",
+     "ok"
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great"
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor"
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good"
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok"
+    ],
+    [
+     "R08",
+     "203",
+     "R",
+     "1/5",
+     "poor",
+     "1"
+    ],
+    [
+     "R09",
+     "27",
+     "SQL",
+     "4 out of 5",
+     "good",
+     "5"
+    ]
+   ]
+  },
+  "strict": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "age_years"
+   ],
+   "rows": [
+    [
+     34
+    ],
+    [
+     41
+    ],
+    [
+     {
+      "state": "failed",
+      "why": "ValueError: no answer"
+     }
+    ],
+    [
+     {
+      "state": "failed",
+      "why": "ValueError: no number in 'forty'"
+     }
+    ],
+    [
+     29
+    ],
+    [
+     52
+    ],
+    [
+     38
+    ],
+    [
+     {
+      "state": "failed",
+      "why": "ValueError: 203 isn't a believable age"
+     }
+    ],
+    [
+     27
+    ]
+   ]
+  },
+  "with_age": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "age",
+    "tools_used",
+    "ease",
+    "speed",
+    "support",
+    "age_years"
+   ],
+   "rows": [
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great",
+     34
+    ],
+    [
+     "R02",
+     " 41 ",
+     "excel",
+     "3",
+     "4 out of 5",
+     "ok",
+     41
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great",
+     null
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor",
+     null
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good",
+     29
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good",
+     52
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok",
+     38
+    ],
+    [
+     "R08",
+     "203",
+     "R",
+     "1/5",
+     "poor",
+     "1",
+     null
+    ],
+    [
+     "R09",
+     "27",
+     "SQL",
+     "4 out of 5",
+     "good",
+     "5",
+     27
+    ]
+   ]
+  },
+  "grouped": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "age",
+    "tools_used",
+    "ease",
+    "speed",
+    "support",
+    "age_years",
+    "group"
+   ],
+   "rows": [
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great",
+     34,
+     "under 35"
+    ],
+    [
+     "R02",
+     " 41 ",
+     "excel",
+     "3",
+     "4 out of 5",
+     "ok",
+     41,
+     "35 and over"
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "unknown"
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "unknown"
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good",
+     29,
+     "under 35"
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good",
+     52,
+     "35 and over"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok",
+     38,
+     "35 and over"
+    ],
+    [
+     "R08",
+     "203",
+     "R",
+     "1/5",
+     "poor",
+     "1",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "unknown"
+    ],
+    [
+     "R09",
+     "27",
+     "SQL",
+     "4 out of 5",
+     "good",
+     "5",
+     27,
+     "under 35"
+    ]
+   ]
+  },
+  "per_group": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "group",
+    "per_group"
+   ],
+   "rows": [
+    [
+     "under 35",
+     3
+    ],
+    [
+     "35 and over",
+     3
+    ],
+    [
+     "unknown",
+     3
+    ]
+   ]
+  }
+ },
+ "ratings": {
+  "responses": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "age",
+    "tools_used",
+    "ease",
+    "speed",
+    "support"
+   ],
+   "rows": [
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great"
+    ],
+    [
+     "R02",
+     " 41 ",
+     "excel",
+     "3",
+     "4 out of 5",
+     "ok"
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great"
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor"
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good"
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good"
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok"
+    ],
+    [
+     "R08",
+     "203",
+     "R",
+     "1/5",
+     "poor",
+     "1"
+    ],
+    [
+     "R09",
+     "27",
+     "SQL",
+     "4 out of 5",
+     "good",
+     "5"
+    ]
+   ]
+  },
+  "unique": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "age",
+    "tools_used",
+    "ease",
+    "speed",
+    "support"
+   ],
+   "rows": [
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great"
+    ],
+    [
+     "R02",
+     " 41 ",
+     "excel",
+     "3",
+     "4 out of 5",
+     "ok"
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great"
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor"
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good"
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok"
+    ],
+    [
+     "R08",
+     "203",
+     "R",
+     "1/5",
+     "poor",
+     "1"
+    ],
+    [
+     "R09",
+     "27",
+     "SQL",
+     "4 out of 5",
+     "good",
+     "5"
+    ]
+   ]
+  },
+  "rating_columns": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "ease",
+    "speed",
+    "support"
+   ],
+   "rows": [
+    [
+     "R01",
+     "4/5",
+     "5",
+     "great"
+    ],
+    [
+     "R02",
+     "3",
+     "4 out of 5",
+     "ok"
+    ],
+    [
+     "R03",
+     "5/5",
+     "5/5",
+     "great"
+    ],
+    [
+     "R04",
+     "2",
+     "ok",
+     "poor"
+    ],
+    [
+     "R05",
+     "4",
+     "3/5",
+     "good"
+    ],
+    [
+     "R06",
+     "great",
+     "4",
+     "good"
+    ],
+    [
+     "R07",
+     "5",
+     "2",
+     "ok"
+    ],
+    [
+     "R08",
+     "1/5",
+     "poor",
+     "1"
+    ],
+    [
+     "R09",
+     "4 out of 5",
+     "good",
+     "5"
+    ]
+   ]
+  },
+  "long": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "question",
+    "answer"
+   ],
+   "rows": [
+    [
+     "R01",
+     "ease",
+     "4/5"
+    ],
+    [
+     "R01",
+     "speed",
+     "5"
+    ],
+    [
+     "R01",
+     "support",
+     "great"
+    ],
+    [
+     "R02",
+     "ease",
+     "3"
+    ],
+    [
+     "R02",
+     "speed",
+     "4 out of 5"
+    ],
+    [
+     "R02",
+     "support",
+     "ok"
+    ],
+    [
+     "R03",
+     "ease",
+     "5/5"
+    ],
+    [
+     "R03",
+     "speed",
+     "5/5"
+    ],
+    [
+     "R03",
+     "support",
+     "great"
+    ],
+    [
+     "R04",
+     "ease",
+     "2"
+    ],
+    [
+     "R04",
+     "speed",
+     "ok"
+    ],
+    [
+     "R04",
+     "support",
+     "poor"
+    ],
+    [
+     "R05",
+     "ease",
+     "4"
+    ],
+    [
+     "R05",
+     "speed",
+     "3/5"
+    ],
+    [
+     "R05",
+     "support",
+     "good"
+    ],
+    [
+     "R06",
+     "ease",
+     "great"
+    ],
+    [
+     "R06",
+     "speed",
+     "4"
+    ],
+    [
+     "R06",
+     "support",
+     "good"
+    ],
+    [
+     "R07",
+     "ease",
+     "5"
+    ],
+    [
+     "R07",
+     "speed",
+     "2"
+    ],
+    [
+     "R07",
+     "support",
+     "ok"
+    ],
+    [
+     "R08",
+     "ease",
+     "1/5"
+    ],
+    [
+     "R08",
+     "speed",
+     "poor"
+    ],
+    [
+     "R08",
+     "support",
+     "1"
+    ],
+    [
+     "R09",
+     "ease",
+     "4 out of 5"
+    ],
+    [
+     "R09",
+     "speed",
+     "good"
+    ],
+    [
+     "R09",
+     "support",
+     "5"
+    ]
+   ]
+  },
+  "scored": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "question",
+    "answer",
+    "rating"
+   ],
+   "rows": [
+    [
+     "R01",
+     "ease",
+     "4/5",
+     4
+    ],
+    [
+     "R01",
+     "speed",
+     "5",
+     5
+    ],
+    [
+     "R01",
+     "support",
+     "great",
+     5
+    ],
+    [
+     "R02",
+     "ease",
+     "3",
+     3
+    ],
+    [
+     "R02",
+     "speed",
+     "4 out of 5",
+     4
+    ],
+    [
+     "R02",
+     "support",
+     "ok",
+     3
+    ],
+    [
+     "R03",
+     "ease",
+     "5/5",
+     5
+    ],
+    [
+     "R03",
+     "speed",
+     "5/5",
+     5
+    ],
+    [
+     "R03",
+     "support",
+     "great",
+     5
+    ],
+    [
+     "R04",
+     "ease",
+     "2",
+     2
+    ],
+    [
+     "R04",
+     "speed",
+     "ok",
+     3
+    ],
+    [
+     "R04",
+     "support",
+     "poor",
+     1
+    ],
+    [
+     "R05",
+     "ease",
+     "4",
+     4
+    ],
+    [
+     "R05",
+     "speed",
+     "3/5",
+     3
+    ],
+    [
+     "R05",
+     "support",
+     "good",
+     4
+    ],
+    [
+     "R06",
+     "ease",
+     "great",
+     5
+    ],
+    [
+     "R06",
+     "speed",
+     "4",
+     4
+    ],
+    [
+     "R06",
+     "support",
+     "good",
+     4
+    ],
+    [
+     "R07",
+     "ease",
+     "5",
+     5
+    ],
+    [
+     "R07",
+     "speed",
+     "2",
+     2
+    ],
+    [
+     "R07",
+     "support",
+     "ok",
+     3
+    ],
+    [
+     "R08",
+     "ease",
+     "1/5",
+     1
+    ],
+    [
+     "R08",
+     "speed",
+     "poor",
+     1
+    ],
+    [
+     "R08",
+     "support",
+     "1",
+     1
+    ],
+    [
+     "R09",
+     "ease",
+     "4 out of 5",
+     4
+    ],
+    [
+     "R09",
+     "speed",
+     "good",
+     4
+    ],
+    [
+     "R09",
+     "support",
+     "5",
+     5
+    ]
+   ]
+  },
+  "per_question": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "question",
+    "average"
+   ],
+   "rows": [
+    [
+     "ease",
+     3.67
+    ],
+    [
+     "speed",
+     3.44
+    ],
+    [
+     "support",
+     3.44
+    ]
+   ]
+  },
+  "chart": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "chart"
+   ],
+   "rows": [
+    [
+     {
+      "cell_type": "plotly"
+     }
+    ]
+   ]
+  }
+ },
+ "tools-used": {
+  "responses": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "age",
+    "tools_used",
+    "ease",
+    "speed",
+    "support"
+   ],
+   "rows": [
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great"
+    ],
+    [
+     "R02",
+     " 41 ",
+     "excel",
+     "3",
+     "4 out of 5",
+     "ok"
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great"
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor"
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good"
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good"
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok"
+    ],
+    [
+     "R08",
+     "203",
+     "R",
+     "1/5",
+     "poor",
+     "1"
+    ],
+    [
+     "R09",
+     "27",
+     "SQL",
+     "4 out of 5",
+     "good",
+     "5"
+    ]
+   ]
+  },
+  "unique": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "age",
+    "tools_used",
+    "ease",
+    "speed",
+    "support"
+   ],
+   "rows": [
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great"
+    ],
+    [
+     "R02",
+     " 41 ",
+     "excel",
+     "3",
+     "4 out of 5",
+     "ok"
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great"
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor"
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good"
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok"
+    ],
+    [
+     "R08",
+     "203",
+     "R",
+     "1/5",
+     "poor",
+     "1"
+    ],
+    [
+     "R09",
+     "27",
+     "SQL",
+     "4 out of 5",
+     "good",
+     "5"
+    ]
+   ]
+  },
+  "one_per_row": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "age",
+    "tools_used",
+    "ease",
+    "speed",
+    "support",
+    "choice"
+   ],
+   "rows": [
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great",
+     "excel"
+    ],
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great",
+     "python"
+    ],
+    [
+     "R02",
+     " 41 ",
+     "excel",
+     "3",
+     "4 out of 5",
+     "ok",
+     "excel"
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great",
+     "tableau"
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great",
+     "excel"
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor",
+     "python"
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor",
+     "r"
+    ],
+    [
+     "R05",
+     "29",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "4",
+     "3/5",
+     "good",
+     {
+      "state": "absent",
+      "why": null
+     }
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good",
+     "excel"
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good",
+     "power bi"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok",
+     "python"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok",
+     "sql"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok",
+     "excel"
+    ],
+    [
+     "R08",
+     "203",
+     "R",
+     "1/5",
+     "poor",
+     "1",
+     "r"
+    ],
+    [
+     "R09",
+     "27",
+     "SQL",
+     "4 out of 5",
+     "good",
+     "5",
+     "sql"
+    ]
+   ]
+  },
+  "counted": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "choice",
+    "counted"
+   ],
+   "rows": [
+    [
+     "excel",
+     5
+    ],
+    [
+     "python",
+     3
+    ],
+    [
+     "tableau",
+     1
+    ],
+    [
+     "r",
+     2
+    ],
+    [
+     {
+      "state": "absent",
+      "why": null
+     },
+     1
+    ],
+    [
+     "power bi",
+     1
+    ],
+    [
+     "sql",
+     2
+    ]
+   ]
+  },
+  "popular": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "choice",
+    "people"
+   ],
+   "rows": [
+    [
+     "excel",
+     5
+    ],
+    [
+     "python",
+     3
+    ],
+    [
+     "tableau",
+     1
+    ],
+    [
+     "r",
+     2
+    ],
+    [
+     {
+      "state": "absent",
+      "why": null
+     },
+     1
+    ],
+    [
+     "power bi",
+     1
+    ],
+    [
+     "sql",
+     2
+    ]
+   ]
+  },
+  "ranked": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "choice",
+    "people"
+   ],
+   "rows": [
+    [
+     "excel",
+     5
+    ],
+    [
+     "python",
+     3
+    ],
+    [
+     "r",
+     2
+    ],
+    [
+     "sql",
+     2
+    ],
+    [
+     "tableau",
+     1
+    ],
+    [
+     {
+      "state": "absent",
+      "why": null
+     },
+     1
+    ],
+    [
+     "power bi",
+     1
+    ]
+   ]
+  },
+  "chart": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "chart"
+   ],
+   "rows": [
+    [
+     {
+      "cell_type": "plotly"
+     }
+    ]
+   ]
+  }
+ }
+}

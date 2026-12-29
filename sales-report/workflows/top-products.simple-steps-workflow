@@ -1,0 +1,49 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "top-products",
+  "name": "Top products",
+  "meta": {},
+  "steps": [
+    {
+      "name": "orders",
+      "expression": "load_table(path=\"data/orders.csv\")"
+    },
+    {
+      "name": "products",
+      "expression": "load_table(path=\"data/products.csv\")"
+    },
+    {
+      "name": "priced",
+      "expression": "join(wf[\"orders\"], wf[\"products\"], on=\"product\", how=\"left\", expect=\"many_to_one\")"
+    },
+    {
+      "name": "with_revenue",
+      "expression": "revenue_of[mod.assign(), mod.name(\"revenue\")](wf[\"priced\"])"
+    },
+    {
+      "name": "with_profit",
+      "expression": "profit_of[mod.assign(), mod.name(\"profit\")](wf[\"priced\"])"
+    },
+    {
+      "name": "by_product",
+      "expression": "sum_of[mod.collapse(by=\"product\"), mod.name(\"profit\")](values=wf[\"with_profit\"][\"profit\"])"
+    },
+    {
+      "name": "ranked",
+      "expression": "mod.sort(by=\"profit\", ascending=False)(wf[\"by_product\"])"
+    },
+    {
+      "name": "top_three",
+      "expression": "mod.slice(stop=3)(wf[\"ranked\"])"
+    },
+    {
+      "name": "chart",
+      "expression": "bar_chart[mod.pipe()](wf[\"ranked\"], x=\"product\", y=\"profit\", title=\"Profit by product\")"
+    },
+    {
+      "name": "big_orders",
+      "expression": "is_big_order[mod.filter()](wf[\"with_revenue\"], threshold=100)"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "find-spikes",
+  "name": "Find spikes",
+  "meta": {},
+  "steps": [
+    {
+      "name": "readings",
+      "expression": "load_table(path=\"data/readings.csv\")"
+    },
+    {
+      "name": "filled",
+      "expression": "fill(wf[\"readings\"], columns=[\"temperature\"], direction=\"down\", by=[\"sensor\"])"
+    },
+    {
+      "name": "usual",
+      "expression": "median_of[mod.transform(by=\"sensor\"), mod.name(\"usual\")](wf[\"filled\"][\"temperature\"])"
+    },
+    {
+      "name": "with_usual",
+      "expression": "zip_(wf[\"filled\"], wf[\"usual\"])"
+    },
+    {
+      "name": "with_offset",
+      "expression": "difference[mod.assign(), mod.name(\"offset\")](value=wf[\"with_usual\"][\"temperature\"], usual=wf[\"with_usual\"][\"usual\"])"
+    },
+    {
+      "name": "spikes",
+      "expression": "is_spike[mod.filter()](wf[\"with_offset\"], limit=5)"
+    },
+    {
+      "name": "chart",
+      "expression": "line_chart[mod.pipe()](wf[\"filled\"], x=\"time\", y=\"temperature\", color=\"sensor\")"
+    }
+  ]
+}

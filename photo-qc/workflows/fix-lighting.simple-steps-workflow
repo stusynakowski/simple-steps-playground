@@ -1,0 +1,42 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "fix-lighting",
+  "name": "Fix lighting",
+  "meta": {},
+  "resources": {
+    "photos": {
+      "source": "defined",
+      "type": "PhotoFolder",
+      "settings": {
+        "path": "data/photos"
+      }
+    }
+  },
+  "steps": [
+    {
+      "name": "files",
+      "expression": "res[\"photos\"].files[mod.source()]()"
+    },
+    {
+      "name": "photos",
+      "expression": "res[\"photos\"].load[mod.assign(), mod.name(\"photo\")](wf[\"files\"])"
+    },
+    {
+      "name": "evened",
+      "expression": "set_brightness[mod.assign(), mod.name(\"edited\")](wf[\"photos\"], target=130)"
+    },
+    {
+      "name": "compared",
+      "expression": "side_by_side[mod.assign(), mod.name(\"before_after\")](wf[\"evened\"])"
+    },
+    {
+      "name": "checked",
+      "expression": "brightness_of[mod.map(), mod.name(\"new_brightness\")](photo=wf[\"evened\"][\"edited\"])"
+    },
+    {
+      "name": "grey",
+      "expression": "to_grayscale[mod.map(), mod.name(\"grey\")](photo=wf[\"evened\"][\"edited\"])"
+    }
+  ]
+}

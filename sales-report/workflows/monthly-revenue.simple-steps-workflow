@@ -1,0 +1,41 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "monthly-revenue",
+  "name": "Monthly revenue",
+  "meta": {},
+  "steps": [
+    {
+      "name": "orders",
+      "expression": "load_table(path=\"data/orders.csv\")"
+    },
+    {
+      "name": "products",
+      "expression": "load_table(path=\"data/products.csv\")"
+    },
+    {
+      "name": "priced",
+      "expression": "join(wf[\"orders\"], wf[\"products\"], on=\"product\", how=\"left\", expect=\"many_to_one\")"
+    },
+    {
+      "name": "with_revenue",
+      "expression": "revenue_of[mod.assign(), mod.name(\"revenue\")](wf[\"priced\"])"
+    },
+    {
+      "name": "by_month",
+      "expression": "sum_of[mod.collapse(by=\"month\"), mod.name(\"revenue\")](values=wf[\"with_revenue\"][\"revenue\"])"
+    },
+    {
+      "name": "month_chart",
+      "expression": "bar_chart[mod.pipe()](wf[\"by_month\"], x=\"month\", y=\"revenue\", title=\"Revenue by month\")"
+    },
+    {
+      "name": "by_region",
+      "expression": "sum_of[mod.collapse(by=\"region\"), mod.name(\"revenue\")](values=wf[\"with_revenue\"][\"revenue\"])"
+    },
+    {
+      "name": "best_region",
+      "expression": "mod.sort(by=\"revenue\", ascending=False)(wf[\"by_region\"])"
+    }
+  ]
+}

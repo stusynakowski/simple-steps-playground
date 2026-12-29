@@ -1,0 +1,707 @@
+{
+ "fix-lighting": {
+  "files": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "file"
+   ],
+   "rows": [
+    [
+     "beach.png"
+    ],
+    [
+     "desert.png"
+    ],
+    [
+     "hills_night.png"
+    ],
+    [
+     "meadow.png"
+    ],
+    [
+     "meadow_blurry.png"
+    ],
+    [
+     "snow_overexposed.png"
+    ]
+   ]
+  },
+  "photos": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "file",
+    "photo"
+   ],
+   "rows": [
+    [
+     "beach.png",
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "desert.png",
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "hills_night.png",
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "meadow.png",
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "meadow_blurry.png",
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "snow_overexposed.png",
+     {
+      "cell_type": "image"
+     }
+    ]
+   ]
+  },
+  "evened": {
+   "status": "completed",
+   "why": null,
+   "problems": [
+    "the run differs from its plan: column 'photo' holds Stored(240×160 RGB image) at row 0, which isn't ndarray as the plan said (observed)"
+   ],
+   "columns": [
+    "file",
+    "photo",
+    "edited"
+   ],
+   "rows": [
+    [
+     "beach.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "desert.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "hills_night.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "meadow.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "meadow_blurry.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "snow_overexposed.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ]
+   ]
+  },
+  "compared": {
+   "status": "completed",
+   "why": null,
+   "problems": [
+    "the run differs from its plan: column 'photo' holds Stored(240×160 RGB image) at row 0, which isn't ndarray as the plan said (observed)",
+    "the run differs from its plan: column 'edited' holds Stored(240×160 RGB image) at row 0, which isn't ndarray as the plan said (observed)"
+   ],
+   "columns": [
+    "file",
+    "photo",
+    "edited",
+    "before_after"
+   ],
+   "rows": [
+    [
+     "beach.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "desert.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "hills_night.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "meadow.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "meadow_blurry.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "snow_overexposed.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "image"
+     }
+    ]
+   ]
+  },
+  "checked": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "new_brightness"
+   ],
+   "rows": [
+    [
+     129.5
+    ],
+    [
+     129.5
+    ],
+    [
+     128.0
+    ],
+    [
+     129.5
+    ],
+    [
+     129.4
+    ],
+    [
+     129.6
+    ]
+   ]
+  },
+  "grey": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "grey"
+   ],
+   "rows": [
+    [
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     {
+      "cell_type": "image"
+     }
+    ]
+   ]
+  }
+ },
+ "inspect": {
+  "files": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "file"
+   ],
+   "rows": [
+    [
+     "beach.png"
+    ],
+    [
+     "desert.png"
+    ],
+    [
+     "hills_night.png"
+    ],
+    [
+     "meadow.png"
+    ],
+    [
+     "meadow_blurry.png"
+    ],
+    [
+     "snow_overexposed.png"
+    ]
+   ]
+  },
+  "photos": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "file",
+    "photo"
+   ],
+   "rows": [
+    [
+     "beach.png",
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "desert.png",
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "hills_night.png",
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "meadow.png",
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "meadow_blurry.png",
+     {
+      "cell_type": "image"
+     }
+    ],
+    [
+     "snow_overexposed.png",
+     {
+      "cell_type": "image"
+     }
+    ]
+   ]
+  },
+  "with_brightness": {
+   "status": "completed",
+   "why": null,
+   "problems": [
+    "the run differs from its plan: column 'photo' holds Stored(240×160 RGB image) at row 0, which isn't ndarray as the plan said (observed)"
+   ],
+   "columns": [
+    "file",
+    "photo",
+    "brightness"
+   ],
+   "rows": [
+    [
+     "beach.png",
+     {
+      "cell_type": "image"
+     },
+     172.9
+    ],
+    [
+     "desert.png",
+     {
+      "cell_type": "image"
+     },
+     166.5
+    ],
+    [
+     "hills_night.png",
+     {
+      "cell_type": "image"
+     },
+     20.8
+    ],
+    [
+     "meadow.png",
+     {
+      "cell_type": "image"
+     },
+     155.0
+    ],
+    [
+     "meadow_blurry.png",
+     {
+      "cell_type": "image"
+     },
+     155.0
+    ],
+    [
+     "snow_overexposed.png",
+     {
+      "cell_type": "image"
+     },
+     252.3
+    ]
+   ]
+  },
+  "measured": {
+   "status": "completed",
+   "why": null,
+   "problems": [
+    "the run differs from its plan: column 'photo' holds Stored(240×160 RGB image) at row 0, which isn't ndarray as the plan said (observed)"
+   ],
+   "columns": [
+    "file",
+    "photo",
+    "brightness",
+    "sharpness"
+   ],
+   "rows": [
+    [
+     "beach.png",
+     {
+      "cell_type": "image"
+     },
+     172.9,
+     915.1
+    ],
+    [
+     "desert.png",
+     {
+      "cell_type": "image"
+     },
+     166.5,
+     826.9
+    ],
+    [
+     "hills_night.png",
+     {
+      "cell_type": "image"
+     },
+     20.8,
+     20.8
+    ],
+    [
+     "meadow.png",
+     {
+      "cell_type": "image"
+     },
+     155.0,
+     797.7
+    ],
+    [
+     "meadow_blurry.png",
+     {
+      "cell_type": "image"
+     },
+     155.0,
+     0.6
+    ],
+    [
+     "snow_overexposed.png",
+     {
+      "cell_type": "image"
+     },
+     252.3,
+     709.8
+    ]
+   ]
+  },
+  "judged": {
+   "status": "completed",
+   "why": null,
+   "problems": [
+    "the run differs from its plan: column 'photo' holds Stored(240×160 RGB image) at row 0, which isn't ndarray as the plan said (observed)"
+   ],
+   "columns": [
+    "file",
+    "photo",
+    "brightness",
+    "sharpness",
+    "verdict"
+   ],
+   "rows": [
+    [
+     "beach.png",
+     {
+      "cell_type": "image"
+     },
+     172.9,
+     915.1,
+     "ok"
+    ],
+    [
+     "desert.png",
+     {
+      "cell_type": "image"
+     },
+     166.5,
+     826.9,
+     "ok"
+    ],
+    [
+     "hills_night.png",
+     {
+      "cell_type": "image"
+     },
+     20.8,
+     20.8,
+     "too dark"
+    ],
+    [
+     "meadow.png",
+     {
+      "cell_type": "image"
+     },
+     155.0,
+     797.7,
+     "ok"
+    ],
+    [
+     "meadow_blurry.png",
+     {
+      "cell_type": "image"
+     },
+     155.0,
+     0.6,
+     "blurry"
+    ],
+    [
+     "snow_overexposed.png",
+     {
+      "cell_type": "image"
+     },
+     252.3,
+     709.8,
+     "too bright"
+    ]
+   ]
+  },
+  "usable": {
+   "status": "completed",
+   "why": null,
+   "problems": [
+    "the run differs from its plan: column 'photo' holds Stored(240×160 RGB image) at row 0, which isn't ndarray as the plan said (observed)"
+   ],
+   "columns": [
+    "file",
+    "photo",
+    "brightness",
+    "sharpness",
+    "verdict"
+   ],
+   "rows": [
+    [
+     "beach.png",
+     {
+      "cell_type": "image"
+     },
+     172.9,
+     915.1,
+     "ok"
+    ],
+    [
+     "desert.png",
+     {
+      "cell_type": "image"
+     },
+     166.5,
+     826.9,
+     "ok"
+    ],
+    [
+     "meadow.png",
+     {
+      "cell_type": "image"
+     },
+     155.0,
+     797.7,
+     "ok"
+    ]
+   ]
+  },
+  "per_verdict": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "verdict",
+    "per_verdict"
+   ],
+   "rows": [
+    [
+     "ok",
+     3
+    ],
+    [
+     "too dark",
+     1
+    ],
+    [
+     "blurry",
+     1
+    ],
+    [
+     "too bright",
+     1
+    ]
+   ]
+  },
+  "histograms": {
+   "status": "completed",
+   "why": null,
+   "problems": [
+    "the run differs from its plan: column 'photo' holds Stored(240×160 RGB image) at row 0, which isn't ndarray as the plan said (observed)"
+   ],
+   "columns": [
+    "file",
+    "photo",
+    "histogram"
+   ],
+   "rows": [
+    [
+     "beach.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "plotly"
+     }
+    ],
+    [
+     "desert.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "plotly"
+     }
+    ],
+    [
+     "hills_night.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "plotly"
+     }
+    ],
+    [
+     "meadow.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "plotly"
+     }
+    ],
+    [
+     "meadow_blurry.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "plotly"
+     }
+    ],
+    [
+     "snow_overexposed.png",
+     {
+      "cell_type": "image"
+     },
+     {
+      "cell_type": "plotly"
+     }
+    ]
+   ]
+  }
+ }
+}

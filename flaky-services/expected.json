@@ -1,0 +1,535 @@
+{
+ "fix-me": {
+  "customers": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "customer_id",
+    "name",
+    "postcode"
+   ],
+   "rows": [
+    [
+     "C1",
+     "Ana",
+     1000
+    ],
+    [
+     "C2",
+     "Ben",
+     4000
+    ],
+    [
+     "C3",
+     "Chloe",
+     2000
+    ],
+    [
+     "C4",
+     "Dev",
+     8000
+    ],
+    [
+     "C5",
+     "Eva",
+     4700
+    ],
+    [
+     "C6",
+     "Finn",
+     1100
+    ],
+    [
+     "C7",
+     "Gia",
+     3000
+    ],
+    [
+     "C8",
+     "Hugo",
+     9000
+    ]
+   ]
+  },
+  "typo_in_tool": {
+   "status": "invalid",
+   "why": null,
+   "problems": [
+    "no tool 'slow_greting' in the catalog (it has add_column, busy_credit_check, cast_column, drop_na, extract_json, filter_rows, flatten_json, format_string, load_csv, look_up_city, sample_rows, shipping_label, slow_greeting, to_rows, unpivot) (at column 1)"
+   ],
+   "columns": [],
+   "rows": []
+  },
+  "typo_in_step": {
+   "status": "invalid",
+   "why": null,
+   "problems": [
+    "no step 'customer' to read (the steps: customers)"
+   ],
+   "columns": [],
+   "rows": []
+  },
+  "missing_column": {
+   "status": "invalid",
+   "why": null,
+   "problems": [
+    "'customers' has no column 'city'"
+   ],
+   "columns": [],
+   "rows": []
+  },
+  "nothing_to_give": {
+   "status": "invalid",
+   "why": null,
+   "problems": [
+    "'city' isn't a column of 'customers', and nothing else is bound to it; a column isn't chosen by its type"
+   ],
+   "columns": [],
+   "rows": []
+  },
+  "no_retries_given": {
+   "status": "invalid",
+   "why": null,
+   "problems": [
+    "mod.run.on_failure says what to do: retry=, default=, catch= or stop_after="
+   ],
+   "columns": [],
+   "rows": []
+  }
+ },
+ "recover": {
+  "customers": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "customer_id",
+    "name",
+    "postcode"
+   ],
+   "rows": [
+    [
+     "C1",
+     "Ana",
+     1000
+    ],
+    [
+     "C2",
+     "Ben",
+     4000
+    ],
+    [
+     "C3",
+     "Chloe",
+     2000
+    ],
+    [
+     "C4",
+     "Dev",
+     8000
+    ],
+    [
+     "C5",
+     "Eva",
+     4700
+    ],
+    [
+     "C6",
+     "Finn",
+     1100
+    ],
+    [
+     "C7",
+     "Gia",
+     3000
+    ],
+    [
+     "C8",
+     "Hugo",
+     9000
+    ]
+   ]
+  },
+  "fails": {
+   "status": "failed",
+   "why": "1 of 8 cells failed: ValueError: no city has postcode 2000",
+   "problems": [],
+   "columns": [
+    "city"
+   ],
+   "rows": [
+    [
+     "Lisbon"
+    ],
+    [
+     "Porto"
+    ],
+    [
+     {
+      "state": "failed",
+      "why": "ValueError: no city has postcode 2000"
+     }
+    ],
+    [
+     "Faro"
+    ],
+    [
+     "Porto"
+    ],
+    [
+     "Lisbon"
+    ],
+    [
+     "Coimbra"
+    ],
+    [
+     "Funchal"
+    ]
+   ]
+  },
+  "blocked": {
+   "status": "failed",
+   "why": "1 of 8 cells blocked: input 'fails' failed (city)",
+   "problems": [],
+   "columns": [
+    "blocked"
+   ],
+   "rows": [
+    [
+     "Ana, Lisbon"
+    ],
+    [
+     "Ben, Porto"
+    ],
+    [
+     {
+      "state": "blocked",
+      "why": "input 'fails' failed (city)"
+     }
+    ],
+    [
+     "Dev, Faro"
+    ],
+    [
+     "Eva, Porto"
+    ],
+    [
+     "Finn, Lisbon"
+    ],
+    [
+     "Gia, Coimbra"
+    ],
+    [
+     "Hugo, Funchal"
+    ]
+   ]
+  },
+  "noted": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "city"
+   ],
+   "rows": [
+    [
+     "Lisbon"
+    ],
+    [
+     "Porto"
+    ],
+    [
+     {
+      "state": "failed",
+      "why": "ValueError: no city has postcode 2000"
+     }
+    ],
+    [
+     "Faro"
+    ],
+    [
+     "Porto"
+    ],
+    [
+     "Lisbon"
+    ],
+    [
+     "Coimbra"
+    ],
+    [
+     "Funchal"
+    ]
+   ]
+  },
+  "with_city": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "customer_id",
+    "name",
+    "postcode",
+    "city"
+   ],
+   "rows": [
+    [
+     "C1",
+     "Ana",
+     1000,
+     "Lisbon"
+    ],
+    [
+     "C2",
+     "Ben",
+     4000,
+     "Porto"
+    ],
+    [
+     "C3",
+     "Chloe",
+     2000,
+     "unknown"
+    ],
+    [
+     "C4",
+     "Dev",
+     8000,
+     "Faro"
+    ],
+    [
+     "C5",
+     "Eva",
+     4700,
+     "Porto"
+    ],
+    [
+     "C6",
+     "Finn",
+     1100,
+     "Lisbon"
+    ],
+    [
+     "C7",
+     "Gia",
+     3000,
+     "Coimbra"
+    ],
+    [
+     "C8",
+     "Hugo",
+     9000,
+     "Funchal"
+    ]
+   ]
+  },
+  "labels": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "labels"
+   ],
+   "rows": [
+    [
+     "Ana, Lisbon"
+    ],
+    [
+     "Ben, Porto"
+    ],
+    [
+     "Chloe, unknown"
+    ],
+    [
+     "Dev, Faro"
+    ],
+    [
+     "Eva, Porto"
+    ],
+    [
+     "Finn, Lisbon"
+    ],
+    [
+     "Gia, Coimbra"
+    ],
+    [
+     "Hugo, Funchal"
+    ]
+   ]
+  },
+  "retried": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "score"
+   ],
+   "rows": [
+    [
+     537
+    ],
+    [
+     574
+    ],
+    [
+     611
+    ],
+    [
+     648
+    ],
+    [
+     685
+    ],
+    [
+     722
+    ],
+    [
+     759
+    ],
+    [
+     796
+    ]
+   ]
+  },
+  "gives_up": {
+   "status": "failed",
+   "why": "1 of 8 cells failed: ValueError: no city has postcode 2000; 5 blocked",
+   "problems": [],
+   "columns": [
+    "city"
+   ],
+   "rows": [
+    [
+     "Lisbon"
+    ],
+    [
+     "Porto"
+    ],
+    [
+     {
+      "state": "failed",
+      "why": "ValueError: no city has postcode 2000"
+     }
+    ],
+    [
+     {
+      "state": "blocked",
+      "why": "the step stopped after 1 failed calls"
+     }
+    ],
+    [
+     {
+      "state": "blocked",
+      "why": "the step stopped after 1 failed calls"
+     }
+    ],
+    [
+     {
+      "state": "blocked",
+      "why": "the step stopped after 1 failed calls"
+     }
+    ],
+    [
+     {
+      "state": "blocked",
+      "why": "the step stopped after 1 failed calls"
+     }
+    ],
+    [
+     {
+      "state": "blocked",
+      "why": "the step stopped after 1 failed calls"
+     }
+    ]
+   ]
+  }
+ },
+ "slow-lane": {
+  "customers": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "customer_id",
+    "name",
+    "postcode"
+   ],
+   "rows": [
+    [
+     "C1",
+     "Ana",
+     1000
+    ],
+    [
+     "C2",
+     "Ben",
+     4000
+    ],
+    [
+     "C3",
+     "Chloe",
+     2000
+    ],
+    [
+     "C4",
+     "Dev",
+     8000
+    ],
+    [
+     "C5",
+     "Eva",
+     4700
+    ],
+    [
+     "C6",
+     "Finn",
+     1100
+    ],
+    [
+     "C7",
+     "Gia",
+     3000
+    ],
+    [
+     "C8",
+     "Hugo",
+     9000
+    ]
+   ]
+  },
+  "greetings": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "greeting"
+   ],
+   "rows": [
+    [
+     "Hello Ana"
+    ],
+    [
+     "Hello Ben"
+    ],
+    [
+     "Hello Chloe"
+    ],
+    [
+     "Hello Dev"
+    ],
+    [
+     "Hello Eva"
+    ],
+    [
+     "Hello Finn"
+    ],
+    [
+     "Hello Gia"
+    ],
+    [
+     "Hello Hugo"
+    ]
+   ]
+  }
+ }
+}

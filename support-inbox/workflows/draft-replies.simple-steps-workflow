@@ -1,0 +1,47 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "draft-replies",
+  "name": "Draft replies",
+  "meta": {},
+  "resources": {
+    "house_model": {
+      "source": "loaded",
+      "type": "KeywordModel",
+      "overrides": {}
+    },
+    "articles": {
+      "source": "defined",
+      "type": "HelpArticles",
+      "settings": {
+        "path": "data/articles.json"
+      }
+    }
+  },
+  "steps": [
+    {
+      "name": "tickets",
+      "expression": "load_table(path=\"data/tickets.csv\")"
+    },
+    {
+      "name": "with_topic",
+      "expression": "topic_of[mod.assign(), mod.name(\"topic\")](wf[\"tickets\"], model=res[\"house_model\"])"
+    },
+    {
+      "name": "billing",
+      "expression": "is_topic[mod.filter()](wf[\"with_topic\"], wanted=\"billing\")"
+    },
+    {
+      "name": "with_article",
+      "expression": "res[\"articles\"].find[mod.assign(), mod.name(\"article\")](topic=wf[\"billing\"][\"topic\"])"
+    },
+    {
+      "name": "replies",
+      "expression": "draft_reply[mod.assign(), mod.name(\"reply\")](wf[\"with_article\"], tone=\"friendly\")"
+    },
+    {
+      "name": "lengths",
+      "expression": "word_count[mod.map(), mod.name(\"words\")](text=wf[\"replies\"][\"reply\"])"
+    }
+  ]
+}

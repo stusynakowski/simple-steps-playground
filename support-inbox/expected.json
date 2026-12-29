@@ -1,0 +1,830 @@
+{
+ "draft-replies": {
+  "tickets": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "ticket_id",
+    "customer",
+    "subject",
+    "message"
+   ],
+   "rows": [
+    [
+     "T-101",
+     "Ana Reis",
+     "Charged twice",
+     "I was charged twice for my March invoice. Please refund one of them."
+    ],
+    [
+     "T-102",
+     "Tom Okafor",
+     "App keeps crashing",
+     "The app crashes every time I open the reports page. This is urgent, our board meets today."
+    ],
+    [
+     "T-103",
+     "Mei Lin",
+     "Cannot log in",
+     "My password reset link says it has expired and now I am locked out."
+    ],
+    [
+     "T-104",
+     "Jonas Berg",
+     "Dark mode?",
+     "Would love a dark mode. It would be a great feature for night shifts."
+    ],
+    [
+     "T-105",
+     "Priya Nair",
+     "Export error",
+     "I get an error 500 when exporting to Excel. It worked last week."
+    ],
+    [
+     "T-106",
+     "Luis Ortega",
+     "Change my card",
+     "How do I update the credit card on my billing page?"
+    ],
+    [
+     "T-107",
+     "Sara Haddad",
+     "Locked out of the team account",
+     "Nobody on the team can log in since this morning. We need this fixed immediately."
+    ],
+    [
+     "T-108",
+     "Ben Clarke",
+     "Thank you",
+     "Just wanted to say the new dashboard is lovely."
+    ],
+    [
+     "T-109",
+     "Yuki Sato",
+     "Refund status",
+     "Any news on the refund I asked for two weeks ago?"
+    ],
+    [
+     "T-110",
+     "Eva Novak",
+     "Suggestion",
+     "A feature to schedule reports by email would save me an hour a week."
+    ],
+    [
+     "T-111",
+     "Omar Aziz",
+     "Sync is broken",
+     "Calendar sync is broken: events show a day late. Not a big rush."
+    ],
+    [
+     "T-112",
+     "Kate Moore",
+     "Invoice address",
+     "Our invoice has the old company address. Can you correct it ASAP?"
+    ]
+   ]
+  },
+  "with_topic": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "ticket_id",
+    "customer",
+    "subject",
+    "message",
+    "topic"
+   ],
+   "rows": [
+    [
+     "T-101",
+     "Ana Reis",
+     "Charged twice",
+     "I was charged twice for my March invoice. Please refund one of them.",
+     "billing"
+    ],
+    [
+     "T-102",
+     "Tom Okafor",
+     "App keeps crashing",
+     "The app crashes every time I open the reports page. This is urgent, our board meets today.",
+     "bug"
+    ],
+    [
+     "T-103",
+     "Mei Lin",
+     "Cannot log in",
+     "My password reset link says it has expired and now I am locked out.",
+     "access"
+    ],
+    [
+     "T-104",
+     "Jonas Berg",
+     "Dark mode?",
+     "Would love a dark mode. It would be a great feature for night shifts.",
+     "feature request"
+    ],
+    [
+     "T-105",
+     "Priya Nair",
+     "Export error",
+     "I get an error 500 when exporting to Excel. It worked last week.",
+     "bug"
+    ],
+    [
+     "T-106",
+     "Luis Ortega",
+     "Change my card",
+     "How do I update the credit card on my billing page?",
+     "billing"
+    ],
+    [
+     "T-107",
+     "Sara Haddad",
+     "Locked out of the team account",
+     "Nobody on the team can log in since this morning. We need this fixed immediately.",
+     "access"
+    ],
+    [
+     "T-108",
+     "Ben Clarke",
+     "Thank you",
+     "Just wanted to say the new dashboard is lovely.",
+     "other"
+    ],
+    [
+     "T-109",
+     "Yuki Sato",
+     "Refund status",
+     "Any news on the refund I asked for two weeks ago?",
+     "billing"
+    ],
+    [
+     "T-110",
+     "Eva Novak",
+     "Suggestion",
+     "A feature to schedule reports by email would save me an hour a week.",
+     "feature request"
+    ],
+    [
+     "T-111",
+     "Omar Aziz",
+     "Sync is broken",
+     "Calendar sync is broken: events show a day late. Not a big rush.",
+     "bug"
+    ],
+    [
+     "T-112",
+     "Kate Moore",
+     "Invoice address",
+     "Our invoice has the old company address. Can you correct it ASAP?",
+     "billing"
+    ]
+   ]
+  },
+  "billing": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "ticket_id",
+    "customer",
+    "subject",
+    "message",
+    "topic"
+   ],
+   "rows": [
+    [
+     "T-101",
+     "Ana Reis",
+     "Charged twice",
+     "I was charged twice for my March invoice. Please refund one of them.",
+     "billing"
+    ],
+    [
+     "T-106",
+     "Luis Ortega",
+     "Change my card",
+     "How do I update the credit card on my billing page?",
+     "billing"
+    ],
+    [
+     "T-109",
+     "Yuki Sato",
+     "Refund status",
+     "Any news on the refund I asked for two weeks ago?",
+     "billing"
+    ],
+    [
+     "T-112",
+     "Kate Moore",
+     "Invoice address",
+     "Our invoice has the old company address. Can you correct it ASAP?",
+     "billing"
+    ]
+   ]
+  },
+  "with_article": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "ticket_id",
+    "customer",
+    "subject",
+    "message",
+    "topic",
+    "article"
+   ],
+   "rows": [
+    [
+     "T-101",
+     "Ana Reis",
+     "Charged twice",
+     "I was charged twice for my March invoice. Please refund one of them.",
+     "billing",
+     "Refunds and invoice changes are made under Settings > Billing."
+    ],
+    [
+     "T-106",
+     "Luis Ortega",
+     "Change my card",
+     "How do I update the credit card on my billing page?",
+     "billing",
+     "Refunds and invoice changes are made under Settings > Billing."
+    ],
+    [
+     "T-109",
+     "Yuki Sato",
+     "Refund status",
+     "Any news on the refund I asked for two weeks ago?",
+     "billing",
+     "Refunds and invoice changes are made under Settings > Billing."
+    ],
+    [
+     "T-112",
+     "Kate Moore",
+     "Invoice address",
+     "Our invoice has the old company address. Can you correct it ASAP?",
+     "billing",
+     "Refunds and invoice changes are made under Settings > Billing."
+    ]
+   ]
+  },
+  "replies": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "ticket_id",
+    "customer",
+    "subject",
+    "message",
+    "topic",
+    "article",
+    "reply"
+   ],
+   "rows": [
+    [
+     "T-101",
+     "Ana Reis",
+     "Charged twice",
+     "I was charged twice for my March invoice. Please refund one of them.",
+     "billing",
+     "Refunds and invoice changes are made under Settings > Billing.",
+     "Hi Ana,\n\nRefunds and invoice changes are made under Settings > Billing.\n\nThanks!\nSupport"
+    ],
+    [
+     "T-106",
+     "Luis Ortega",
+     "Change my card",
+     "How do I update the credit card on my billing page?",
+     "billing",
+     "Refunds and invoice changes are made under Settings > Billing.",
+     "Hi Luis,\n\nRefunds and invoice changes are made under Settings > Billing.\n\nThanks!\nSupport"
+    ],
+    [
+     "T-109",
+     "Yuki Sato",
+     "Refund status",
+     "Any news on the refund I asked for two weeks ago?",
+     "billing",
+     "Refunds and invoice changes are made under Settings > Billing.",
+     "Hi Yuki,\n\nRefunds and invoice changes are made under Settings > Billing.\n\nThanks!\nSupport"
+    ],
+    [
+     "T-112",
+     "Kate Moore",
+     "Invoice address",
+     "Our invoice has the old company address. Can you correct it ASAP?",
+     "billing",
+     "Refunds and invoice changes are made under Settings > Billing.",
+     "Hi Kate,\n\nRefunds and invoice changes are made under Settings > Billing.\n\nThanks!\nSupport"
+    ]
+   ]
+  },
+  "lengths": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "words"
+   ],
+   "rows": [
+    [
+     14
+    ],
+    [
+     14
+    ],
+    [
+     14
+    ],
+    [
+     14
+    ]
+   ]
+  }
+ },
+ "triage": {
+  "tickets": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "ticket_id",
+    "customer",
+    "subject",
+    "message"
+   ],
+   "rows": [
+    [
+     "T-101",
+     "Ana Reis",
+     "Charged twice",
+     "I was charged twice for my March invoice. Please refund one of them."
+    ],
+    [
+     "T-102",
+     "Tom Okafor",
+     "App keeps crashing",
+     "The app crashes every time I open the reports page. This is urgent, our board meets today."
+    ],
+    [
+     "T-103",
+     "Mei Lin",
+     "Cannot log in",
+     "My password reset link says it has expired and now I am locked out."
+    ],
+    [
+     "T-104",
+     "Jonas Berg",
+     "Dark mode?",
+     "Would love a dark mode. It would be a great feature for night shifts."
+    ],
+    [
+     "T-105",
+     "Priya Nair",
+     "Export error",
+     "I get an error 500 when exporting to Excel. It worked last week."
+    ],
+    [
+     "T-106",
+     "Luis Ortega",
+     "Change my card",
+     "How do I update the credit card on my billing page?"
+    ],
+    [
+     "T-107",
+     "Sara Haddad",
+     "Locked out of the team account",
+     "Nobody on the team can log in since this morning. We need this fixed immediately."
+    ],
+    [
+     "T-108",
+     "Ben Clarke",
+     "Thank you",
+     "Just wanted to say the new dashboard is lovely."
+    ],
+    [
+     "T-109",
+     "Yuki Sato",
+     "Refund status",
+     "Any news on the refund I asked for two weeks ago?"
+    ],
+    [
+     "T-110",
+     "Eva Novak",
+     "Suggestion",
+     "A feature to schedule reports by email would save me an hour a week."
+    ],
+    [
+     "T-111",
+     "Omar Aziz",
+     "Sync is broken",
+     "Calendar sync is broken: events show a day late. Not a big rush."
+    ],
+    [
+     "T-112",
+     "Kate Moore",
+     "Invoice address",
+     "Our invoice has the old company address. Can you correct it ASAP?"
+    ]
+   ]
+  },
+  "with_topic": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "ticket_id",
+    "customer",
+    "subject",
+    "message",
+    "topic"
+   ],
+   "rows": [
+    [
+     "T-101",
+     "Ana Reis",
+     "Charged twice",
+     "I was charged twice for my March invoice. Please refund one of them.",
+     "billing"
+    ],
+    [
+     "T-102",
+     "Tom Okafor",
+     "App keeps crashing",
+     "The app crashes every time I open the reports page. This is urgent, our board meets today.",
+     "bug"
+    ],
+    [
+     "T-103",
+     "Mei Lin",
+     "Cannot log in",
+     "My password reset link says it has expired and now I am locked out.",
+     "access"
+    ],
+    [
+     "T-104",
+     "Jonas Berg",
+     "Dark mode?",
+     "Would love a dark mode. It would be a great feature for night shifts.",
+     "feature request"
+    ],
+    [
+     "T-105",
+     "Priya Nair",
+     "Export error",
+     "I get an error 500 when exporting to Excel. It worked last week.",
+     "bug"
+    ],
+    [
+     "T-106",
+     "Luis Ortega",
+     "Change my card",
+     "How do I update the credit card on my billing page?",
+     "billing"
+    ],
+    [
+     "T-107",
+     "Sara Haddad",
+     "Locked out of the team account",
+     "Nobody on the team can log in since this morning. We need this fixed immediately.",
+     "access"
+    ],
+    [
+     "T-108",
+     "Ben Clarke",
+     "Thank you",
+     "Just wanted to say the new dashboard is lovely.",
+     "other"
+    ],
+    [
+     "T-109",
+     "Yuki Sato",
+     "Refund status",
+     "Any news on the refund I asked for two weeks ago?",
+     "billing"
+    ],
+    [
+     "T-110",
+     "Eva Novak",
+     "Suggestion",
+     "A feature to schedule reports by email would save me an hour a week.",
+     "feature request"
+    ],
+    [
+     "T-111",
+     "Omar Aziz",
+     "Sync is broken",
+     "Calendar sync is broken: events show a day late. Not a big rush.",
+     "bug"
+    ],
+    [
+     "T-112",
+     "Kate Moore",
+     "Invoice address",
+     "Our invoice has the old company address. Can you correct it ASAP?",
+     "billing"
+    ]
+   ]
+  },
+  "with_urgency": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "ticket_id",
+    "customer",
+    "subject",
+    "message",
+    "topic",
+    "urgent"
+   ],
+   "rows": [
+    [
+     "T-101",
+     "Ana Reis",
+     "Charged twice",
+     "I was charged twice for my March invoice. Please refund one of them.",
+     "billing",
+     false
+    ],
+    [
+     "T-102",
+     "Tom Okafor",
+     "App keeps crashing",
+     "The app crashes every time I open the reports page. This is urgent, our board meets today.",
+     "bug",
+     true
+    ],
+    [
+     "T-103",
+     "Mei Lin",
+     "Cannot log in",
+     "My password reset link says it has expired and now I am locked out.",
+     "access",
+     true
+    ],
+    [
+     "T-104",
+     "Jonas Berg",
+     "Dark mode?",
+     "Would love a dark mode. It would be a great feature for night shifts.",
+     "feature request",
+     false
+    ],
+    [
+     "T-105",
+     "Priya Nair",
+     "Export error",
+     "I get an error 500 when exporting to Excel. It worked last week.",
+     "bug",
+     false
+    ],
+    [
+     "T-106",
+     "Luis Ortega",
+     "Change my card",
+     "How do I update the credit card on my billing page?",
+     "billing",
+     false
+    ],
+    [
+     "T-107",
+     "Sara Haddad",
+     "Locked out of the team account",
+     "Nobody on the team can log in since this morning. We need this fixed immediately.",
+     "access",
+     true
+    ],
+    [
+     "T-108",
+     "Ben Clarke",
+     "Thank you",
+     "Just wanted to say the new dashboard is lovely.",
+     "other",
+     false
+    ],
+    [
+     "T-109",
+     "Yuki Sato",
+     "Refund status",
+     "Any news on the refund I asked for two weeks ago?",
+     "billing",
+     false
+    ],
+    [
+     "T-110",
+     "Eva Novak",
+     "Suggestion",
+     "A feature to schedule reports by email would save me an hour a week.",
+     "feature request",
+     false
+    ],
+    [
+     "T-111",
+     "Omar Aziz",
+     "Sync is broken",
+     "Calendar sync is broken: events show a day late. Not a big rush.",
+     "bug",
+     false
+    ],
+    [
+     "T-112",
+     "Kate Moore",
+     "Invoice address",
+     "Our invoice has the old company address. Can you correct it ASAP?",
+     "billing",
+     true
+    ]
+   ]
+  },
+  "urgent_first": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "ticket_id",
+    "customer",
+    "subject",
+    "message",
+    "topic",
+    "urgent"
+   ],
+   "rows": [
+    [
+     "T-102",
+     "Tom Okafor",
+     "App keeps crashing",
+     "The app crashes every time I open the reports page. This is urgent, our board meets today.",
+     "bug",
+     true
+    ],
+    [
+     "T-103",
+     "Mei Lin",
+     "Cannot log in",
+     "My password reset link says it has expired and now I am locked out.",
+     "access",
+     true
+    ],
+    [
+     "T-107",
+     "Sara Haddad",
+     "Locked out of the team account",
+     "Nobody on the team can log in since this morning. We need this fixed immediately.",
+     "access",
+     true
+    ],
+    [
+     "T-112",
+     "Kate Moore",
+     "Invoice address",
+     "Our invoice has the old company address. Can you correct it ASAP?",
+     "billing",
+     true
+    ],
+    [
+     "T-101",
+     "Ana Reis",
+     "Charged twice",
+     "I was charged twice for my March invoice. Please refund one of them.",
+     "billing",
+     false
+    ],
+    [
+     "T-104",
+     "Jonas Berg",
+     "Dark mode?",
+     "Would love a dark mode. It would be a great feature for night shifts.",
+     "feature request",
+     false
+    ],
+    [
+     "T-105",
+     "Priya Nair",
+     "Export error",
+     "I get an error 500 when exporting to Excel. It worked last week.",
+     "bug",
+     false
+    ],
+    [
+     "T-106",
+     "Luis Ortega",
+     "Change my card",
+     "How do I update the credit card on my billing page?",
+     "billing",
+     false
+    ],
+    [
+     "T-108",
+     "Ben Clarke",
+     "Thank you",
+     "Just wanted to say the new dashboard is lovely.",
+     "other",
+     false
+    ],
+    [
+     "T-109",
+     "Yuki Sato",
+     "Refund status",
+     "Any news on the refund I asked for two weeks ago?",
+     "billing",
+     false
+    ],
+    [
+     "T-110",
+     "Eva Novak",
+     "Suggestion",
+     "A feature to schedule reports by email would save me an hour a week.",
+     "feature request",
+     false
+    ],
+    [
+     "T-111",
+     "Omar Aziz",
+     "Sync is broken",
+     "Calendar sync is broken: events show a day late. Not a big rush.",
+     "bug",
+     false
+    ]
+   ]
+  },
+  "urgent_only": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "ticket_id",
+    "customer",
+    "subject",
+    "message",
+    "topic"
+   ],
+   "rows": [
+    [
+     "T-102",
+     "Tom Okafor",
+     "App keeps crashing",
+     "The app crashes every time I open the reports page. This is urgent, our board meets today.",
+     "bug"
+    ],
+    [
+     "T-103",
+     "Mei Lin",
+     "Cannot log in",
+     "My password reset link says it has expired and now I am locked out.",
+     "access"
+    ],
+    [
+     "T-107",
+     "Sara Haddad",
+     "Locked out of the team account",
+     "Nobody on the team can log in since this morning. We need this fixed immediately.",
+     "access"
+    ],
+    [
+     "T-112",
+     "Kate Moore",
+     "Invoice address",
+     "Our invoice has the old company address. Can you correct it ASAP?",
+     "billing"
+    ]
+   ]
+  },
+  "per_topic": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "topic",
+    "per_topic"
+   ],
+   "rows": [
+    [
+     "billing",
+     4
+    ],
+    [
+     "bug",
+     3
+    ],
+    [
+     "access",
+     2
+    ],
+    [
+     "feature request",
+     2
+    ],
+    [
+     "other",
+     1
+    ]
+   ]
+  }
+ }
+}

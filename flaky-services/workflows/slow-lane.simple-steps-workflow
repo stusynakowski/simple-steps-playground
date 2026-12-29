@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "slow-lane",
+  "name": "Slow lane",
+  "meta": {},
+  "steps": [
+    {
+      "name": "customers",
+      "expression": "load_table(path=\"data/customers.csv\")"
+    },
+    {
+      "name": "greetings",
+      "expression": "slow_greeting[mod.map(), mod.name(\"greeting\")](wf[\"customers\"], seconds=0.3)"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "tools-used",
+  "name": "Tools used",
+  "meta": {},
+  "steps": [
+    {
+      "name": "responses",
+      "expression": "load_table(path=\"data/responses.csv\")"
+    },
+    {
+      "name": "unique",
+      "expression": "mod.distinct(columns=[\"respondent\"])(wf[\"responses\"])"
+    },
+    {
+      "name": "one_per_row",
+      "expression": "split_choices[mod.expand(), mod.name(\"choice\")](wf[\"unique\"])"
+    },
+    {
+      "name": "counted",
+      "expression": "wf[\"one_per_row\"][\"respondent\"].count(by=\"choice\")"
+    },
+    {
+      "name": "popular",
+      "expression": "mod.rename(columns={\"counted\": \"people\"})(wf[\"counted\"])"
+    },
+    {
+      "name": "ranked",
+      "expression": "mod.sort(by=\"people\", ascending=False)(wf[\"popular\"])"
+    },
+    {
+      "name": "chart",
+      "expression": "bar_chart[mod.pipe()](wf[\"ranked\"], x=\"choice\", y=\"people\")"
+    }
+  ]
+}

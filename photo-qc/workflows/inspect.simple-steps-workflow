@@ -1,0 +1,50 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "inspect",
+  "name": "Inspect photos",
+  "meta": {},
+  "resources": {
+    "photos": {
+      "source": "defined",
+      "type": "PhotoFolder",
+      "settings": {
+        "path": "data/photos"
+      }
+    }
+  },
+  "steps": [
+    {
+      "name": "files",
+      "expression": "res[\"photos\"].files[mod.source()]()"
+    },
+    {
+      "name": "photos",
+      "expression": "res[\"photos\"].load[mod.assign(), mod.name(\"photo\")](wf[\"files\"])"
+    },
+    {
+      "name": "with_brightness",
+      "expression": "brightness_of[mod.assign(), mod.name(\"brightness\")](wf[\"photos\"])"
+    },
+    {
+      "name": "measured",
+      "expression": "sharpness_of[mod.assign(), mod.name(\"sharpness\")](wf[\"with_brightness\"])"
+    },
+    {
+      "name": "judged",
+      "expression": "verdict_on[mod.assign(), mod.name(\"verdict\")](wf[\"measured\"])"
+    },
+    {
+      "name": "usable",
+      "expression": "is_verdict[mod.filter()](wf[\"judged\"], wanted=\"ok\")"
+    },
+    {
+      "name": "per_verdict",
+      "expression": "wf[\"judged\"][\"file\"].count(by=\"verdict\")"
+    },
+    {
+      "name": "histograms",
+      "expression": "histogram[mod.assign(), mod.name(\"histogram\")](wf[\"photos\"])"
+    }
+  ]
+}

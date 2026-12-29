@@ -1,0 +1,41 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "recover",
+  "name": "Recover from failures",
+  "meta": {},
+  "steps": [
+    {
+      "name": "customers",
+      "expression": "load_table(path=\"data/customers.csv\")"
+    },
+    {
+      "name": "fails",
+      "expression": "look_up_city[mod.map(), mod.name(\"city\")](wf[\"customers\"])"
+    },
+    {
+      "name": "blocked",
+      "expression": "shipping_label[mod.map()](name=wf[\"customers\"][\"name\"], city=wf[\"fails\"][\"city\"])"
+    },
+    {
+      "name": "noted",
+      "expression": "look_up_city[mod.map(), mod.name(\"city\"), mod.try_except()](wf[\"customers\"])"
+    },
+    {
+      "name": "with_city",
+      "expression": "look_up_city[mod.assign(), mod.name(\"city\"), mod.try_except(default=\"unknown\")](wf[\"customers\"])"
+    },
+    {
+      "name": "labels",
+      "expression": "shipping_label[mod.map()](wf[\"with_city\"])"
+    },
+    {
+      "name": "retried",
+      "expression": "busy_credit_check[mod.map(), mod.name(\"score\"), mod.retry(times=2)](wf[\"customers\"])"
+    },
+    {
+      "name": "gives_up",
+      "expression": "look_up_city[mod.map(), mod.name(\"city\"), mod.breaker(after=1)](wf[\"customers\"])"
+    }
+  ]
+}

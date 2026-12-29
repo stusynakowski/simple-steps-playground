@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "pick-settings",
+  "name": "Pick settings",
+  "meta": {},
+  "steps": [
+    {
+      "name": "visits",
+      "expression": "load_table(path=\"data/visits.csv\")"
+    },
+    {
+      "name": "tried",
+      "expression": "forecast_error[mod.sweep(window=[2, 3, 6, 12], trend=[0.0, 0.5, 1.0]), mod.name(\"error\")](history=wf[\"visits\"][\"visits\"].tolist())"
+    },
+    {
+      "name": "ranked",
+      "expression": "mod.sort(by=\"error\")(wf[\"tried\"])"
+    },
+    {
+      "name": "best",
+      "expression": "mod.slice(stop=1)(wf[\"ranked\"])"
+    },
+    {
+      "name": "map_of_errors",
+      "expression": "heatmap[mod.pipe()](wf[\"tried\"], x=\"window\", y=\"trend\", value=\"error\")"
+    },
+    {
+      "name": "forecast",
+      "expression": "next_month[mod.assign(), mod.name(\"next_month\")](wf[\"best\"], history=wf[\"visits\"][\"visits\"].tolist())"
+    },
+    {
+      "name": "all_time",
+      "expression": "running_total[mod.fold(initial=0)](wf[\"visits\"])"
+    }
+  ]
+}

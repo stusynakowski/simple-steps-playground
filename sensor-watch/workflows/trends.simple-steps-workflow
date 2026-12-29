@@ -1,0 +1,45 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "trends",
+  "name": "Trends",
+  "meta": {},
+  "steps": [
+    {
+      "name": "readings",
+      "expression": "load_table(path=\"data/readings.csv\")"
+    },
+    {
+      "name": "filled",
+      "expression": "fill(wf[\"readings\"], columns=[\"temperature\"], direction=\"down\", by=[\"sensor\"])"
+    },
+    {
+      "name": "smooth",
+      "expression": "mean_of[mod.rolling(n=3, by=\"sensor\"), mod.name(\"smooth\")](wf[\"filled\"][\"temperature\"])"
+    },
+    {
+      "name": "with_smooth",
+      "expression": "zip_(wf[\"filled\"], wf[\"smooth\"])"
+    },
+    {
+      "name": "smooth_chart",
+      "expression": "line_chart[mod.pipe()](wf[\"with_smooth\"], x=\"time\", y=\"smooth\", color=\"sensor\")"
+    },
+    {
+      "name": "record_high",
+      "expression": "highest[mod.expanding(by=\"sensor\"), mod.name(\"record_high\")](wf[\"filled\"][\"temperature\"])"
+    },
+    {
+      "name": "with_record",
+      "expression": "zip_(wf[\"filled\"], wf[\"record_high\"])"
+    },
+    {
+      "name": "one_row_per_hour",
+      "expression": "mod.select(columns=[\"time\", \"sensor\", \"temperature\"])(wf[\"filled\"])"
+    },
+    {
+      "name": "side_by_side",
+      "expression": "pivot(wf[\"one_row_per_hour\"], index=\"time\", columns=\"sensor\", values=\"temperature\")"
+    }
+  ]
+}
