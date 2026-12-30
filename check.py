@@ -13,7 +13,10 @@ status, columns, number of rows and cell values. An image, table or chart is
 compared by its type only. After updating Simple Steps, a difference here is
 something that changed in the platform.
 
-Uses only the standard library. Exits 1 if anything differs.
+Results are also compared with ``goal.py``, the right answers in plain Python
+(``goals.py``); ``--record`` refuses results that miss the goal.
+
+Exits 1 if anything differs.
 """
 
 from __future__ import annotations
@@ -32,6 +35,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import goals
 from playground import ROOT, free_port, server_command, use_cases
 
 #: servers running at once: enough to be quick, few enough for a laptop
@@ -229,13 +233,21 @@ def main() -> int:
             show(found)
         path = ROOT / name / "expected.json"
         count = f"{len(found)} workflows, {sum(map(len, found.values()))} steps, slowest {max(took[j] for j in jobs if j[0] == name):.0f}s"
+        # through JSON, so both sides hold the same kinds of value
+        found = json.loads(json.dumps(found))
+        misses = goals.misses(name, found)
+        if args.record and misses:
+            failed += 1
+            print(f"MISS {name}: not recorded, it isn't what goal.py says")
+            for line in misses[:10]:
+                print(f"       {line}")
+            continue
         if args.record:
             path.write_text(json.dumps(found, indent=1, ensure_ascii=False) + "\n")
             print(f"rec  {name}: {count}")
             continue
         expected = json.loads(path.read_text()) if path.exists() else {}
-        # through JSON, so both sides hold the same kinds of value
-        differs = differences(json.loads(json.dumps(found)), expected)
+        differs = [f"not the goal: {line}" for line in misses] + differences(found, expected)
         failed += bool(differs)
         print(f"{'DIFF' if differs else 'ok  '} {name}: {count}")
         for line in differs[:10]:

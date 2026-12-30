@@ -11,6 +11,8 @@ simple-steps run photo-qc/app.py
 | `inspect` | measures each photo and gives a verdict | images and charts in cells, a folder as a resource |
 | `fix-lighting` | brings every photo to the same brightness, with a before and after | tools that make new images |
 
+What each sheet should hold is in [goal.md](goal.md).
+
 ## Try this
 
 - Click a photo or a histogram to open it.

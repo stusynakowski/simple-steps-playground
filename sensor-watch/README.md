@@ -11,6 +11,8 @@ simple-steps run sensor-watch/app.py
 | `find-spikes` | fills gaps, then finds readings far from each sensor's usual value | `fill`, `mod.transform(by=…)`, `mod.filter()`, a line chart |
 | `trends` | a three-reading average, the record high so far, and one column per sensor | `mod.rolling(n=3)`, `mod.expanding()`, `pivot` |
 
+What each sheet should hold is in [goal.md](goal.md).
+
 ## Try this
 
 - In `spikes`, lower `limit=5` to `2`. How many normal readings are caught too?

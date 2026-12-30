@@ -15,6 +15,8 @@ simple-steps run flaky-services/app.py
 In `recover`, the steps `fails`, `blocked` and `gives_up` fail on purpose, and so does every step after
 the first in `fix-me`. Nothing uses the network.
 
+What each sheet should hold is in [goal.md](goal.md).
+
 ## Try this
 
 - In `fix-me`, repair each step from what it tells you.

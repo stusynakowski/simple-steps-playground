@@ -18,8 +18,12 @@
       "expression": "split_choices[mod.expand(), mod.name(\"choice\")](wf[\"unique\"])"
     },
     {
+      "name": "answered",
+      "expression": "is_answered[mod.filter()](wf[\"one_per_row\"])"
+    },
+    {
       "name": "counted",
-      "expression": "wf[\"one_per_row\"][\"respondent\"].count(by=\"choice\")"
+      "expression": "wf[\"answered\"][\"respondent\"].count(by=\"choice\")"
     },
     {
       "name": "popular",

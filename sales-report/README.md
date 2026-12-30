@@ -11,6 +11,8 @@ simple-steps run sales-report/app.py
 | `monthly-revenue` | adds a price to each order, then totals revenue by month and by region | loading files, `join`, `mod.assign()`, `mod.collapse(by=…)`, a chart |
 | `top-products` | ranks products by profit and lists the big orders | `mod.sort`, `mod.slice`, `mod.filter()` |
 
+What each sheet should hold is in [goal.md](goal.md).
+
 ## Try this
 
 - In `big_orders`, change `threshold=100` to `50`, and run it again. Only that step needs to run.

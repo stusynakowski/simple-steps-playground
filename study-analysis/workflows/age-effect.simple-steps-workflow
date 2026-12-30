@@ -1,0 +1,41 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "age-effect",
+  "name": "Age effect",
+  "meta": {},
+  "steps": [
+    {
+      "name": "patients",
+      "expression": "load_table(path=\"data/patients.csv\")"
+    },
+    {
+      "name": "scores",
+      "expression": "load_table(path=\"data/scores.csv\")"
+    },
+    {
+      "name": "adults",
+      "expression": "is_adult[mod.filter()](wf[\"patients\"], youngest=18)"
+    },
+    {
+      "name": "measured",
+      "expression": "is_measured[mod.filter()](wf[\"scores\"])"
+    },
+    {
+      "name": "fused",
+      "expression": "join(wf[\"adults\"], wf[\"measured\"], on=\"patient\", how=\"inner\")"
+    },
+    {
+      "name": "changes",
+      "expression": "change_in[mod.assign(), mod.name(\"change\")](wf[\"fused\"])"
+    },
+    {
+      "name": "fit",
+      "expression": "line_fit[mod.pipe(), mod.output.unnest(into=\"columns\")](x=wf[\"changes\"][\"age\"].tolist(), y=wf[\"changes\"][\"change\"].tolist())"
+    },
+    {
+      "name": "scatter",
+      "expression": "scatter_plot[mod.pipe()](wf[\"changes\"], x=\"age\", y=\"change\", color=\"group\")"
+    }
+  ]
+}

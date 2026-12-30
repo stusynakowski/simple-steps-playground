@@ -1,0 +1,41 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "weekends",
+  "name": "Weekends",
+  "meta": {},
+  "steps": [
+    {
+      "name": "rides_2025",
+      "expression": "load_table(path=\"data/rides_2025.csv\")"
+    },
+    {
+      "name": "rides_2026",
+      "expression": "load_table(path=\"data/rides_2026.csv\")"
+    },
+    {
+      "name": "rides",
+      "expression": "stack(wf[\"rides_2025\"], wf[\"rides_2026\"])"
+    },
+    {
+      "name": "with_day_type",
+      "expression": "day_type[mod.assign(), mod.name(\"day_type\")](wf[\"rides\"])"
+    },
+    {
+      "name": "per_day_type",
+      "expression": "summary_of[mod.collapse(by=\"day_type\"), mod.output.unnest(into=\"columns\")](values=wf[\"with_day_type\"][\"rides\"])"
+    },
+    {
+      "name": "chart",
+      "expression": "bar_chart[mod.pipe()](wf[\"per_day_type\"], x=\"day_type\", y=\"mean\")"
+    },
+    {
+      "name": "busiest",
+      "expression": "mod.sort(by=\"rides\", ascending=False)(wf[\"with_day_type\"])"
+    },
+    {
+      "name": "top_five",
+      "expression": "mod.slice(stop=5)(wf[\"busiest\"])"
+    }
+  ]
+}

@@ -14,6 +14,8 @@ simple-steps run support-inbox/app.py
 `house_model` is a stand-in for a language model: it looks for keywords, needs no network and always
 gives the same answer.
 
+What each sheet should hold is in [goal.md](goal.md).
+
 ## Try this
 
 - In `draft-replies`, change `wanted="billing"` to `wanted="bug"`, or `tone="friendly"` to `tone="formal"`.

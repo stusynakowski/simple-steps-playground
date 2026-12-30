@@ -12,6 +12,8 @@ simple-steps run survey-cleanup/app.py
 | `tools-used` | counts each choice in answers such as "Excel; Python" | `mod.expand()`: one row becomes several |
 | `ratings` | averages three questions | `unpivot`: columns become rows |
 
+What each sheet should hold is in [goal.md](goal.md).
+
 ## Try this
 
 - In `clean-ages`, hover over the failed cells of `strict` to see why each age couldn't be read.

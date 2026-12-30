@@ -1,0 +1,41 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "weather-effect",
+  "name": "Weather effect",
+  "meta": {},
+  "steps": [
+    {
+      "name": "rides_2025",
+      "expression": "load_table(path=\"data/rides_2025.csv\")"
+    },
+    {
+      "name": "rides_2026",
+      "expression": "load_table(path=\"data/rides_2026.csv\")"
+    },
+    {
+      "name": "weather",
+      "expression": "load_table(path=\"data/weather.csv\")"
+    },
+    {
+      "name": "rides",
+      "expression": "stack(wf[\"rides_2025\"], wf[\"rides_2026\"])"
+    },
+    {
+      "name": "fused",
+      "expression": "join(wf[\"rides\"], wf[\"weather\"], on=\"date\", how=\"inner\")"
+    },
+    {
+      "name": "dry_days",
+      "expression": "is_dry[mod.filter()](wf[\"fused\"], most=1)"
+    },
+    {
+      "name": "fit",
+      "expression": "line_fit[mod.pipe(), mod.output.unnest(into=\"columns\")](x=wf[\"dry_days\"][\"temperature\"].tolist(), y=wf[\"dry_days\"][\"rides\"].tolist())"
+    },
+    {
+      "name": "scatter",
+      "expression": "scatter_plot[mod.pipe()](wf[\"dry_days\"], x=\"temperature\", y=\"rides\")"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "compare-groups",
+  "name": "Compare groups",
+  "meta": {},
+  "steps": [
+    {
+      "name": "patients",
+      "expression": "load_table(path=\"data/patients.csv\")"
+    },
+    {
+      "name": "scores",
+      "expression": "load_table(path=\"data/scores.csv\")"
+    },
+    {
+      "name": "adults",
+      "expression": "is_adult[mod.filter()](wf[\"patients\"], youngest=18)"
+    },
+    {
+      "name": "measured",
+      "expression": "is_measured[mod.filter()](wf[\"scores\"])"
+    },
+    {
+      "name": "fused",
+      "expression": "join(wf[\"adults\"], wf[\"measured\"], on=\"patient\", how=\"inner\")"
+    },
+    {
+      "name": "changes",
+      "expression": "change_in[mod.assign(), mod.name(\"change\")](wf[\"fused\"])"
+    },
+    {
+      "name": "per_group",
+      "expression": "summary_of[mod.collapse(by=\"group\"), mod.output.unnest(into=\"columns\")](values=wf[\"changes\"][\"change\"])"
+    },
+    {
+      "name": "test",
+      "expression": "difference_test[mod.pipe(), mod.output.unnest(into=\"columns\")](values=wf[\"changes\"][\"change\"].tolist(), groups=wf[\"changes\"][\"group\"].tolist(), first=\"treatment\", second=\"control\")"
+    },
+    {
+      "name": "box_plot",
+      "expression": "box_plot[mod.pipe()](wf[\"changes\"], x=\"group\", y=\"change\")"
+    }
+  ]
+}

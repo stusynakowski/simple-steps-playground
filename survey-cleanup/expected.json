@@ -1479,6 +1479,154 @@
     ]
    ]
   },
+  "answered": {
+   "status": "completed",
+   "why": null,
+   "problems": [],
+   "columns": [
+    "respondent",
+    "age",
+    "tools_used",
+    "ease",
+    "speed",
+    "support",
+    "choice"
+   ],
+   "rows": [
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great",
+     "excel"
+    ],
+    [
+     "R01",
+     "34",
+     "Excel; Python",
+     "4/5",
+     "5",
+     "great",
+     "python"
+    ],
+    [
+     "R02",
+     " 41 ",
+     "excel",
+     "3",
+     "4 out of 5",
+     "ok",
+     "excel"
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great",
+     "tableau"
+    ],
+    [
+     "R03",
+     {
+      "state": "absent",
+      "why": null
+     },
+     "Tableau;Excel",
+     "5/5",
+     "5/5",
+     "great",
+     "excel"
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor",
+     "python"
+    ],
+    [
+     "R04",
+     "forty",
+     "Python ; R",
+     "2",
+     "ok",
+     "poor",
+     "r"
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good",
+     "excel"
+    ],
+    [
+     "R06",
+     "52 years",
+     "Excel;Power BI",
+     "great",
+     "4",
+     "good",
+     "power bi"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok",
+     "python"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok",
+     "sql"
+    ],
+    [
+     "R07",
+     "38",
+     "python;SQL;Excel",
+     "5",
+     "2",
+     "ok",
+     "excel"
+    ],
+    [
+     "R08",
+     "203",
+     "R",
+     "1/5",
+     "poor",
+     "1",
+     "r"
+    ],
+    [
+     "R09",
+     "27",
+     "SQL",
+     "4 out of 5",
+     "good",
+     "5",
+     "sql"
+    ]
+   ]
+  },
   "counted": {
    "status": "completed",
    "why": null,
@@ -1503,13 +1651,6 @@
     [
      "r",
      2
-    ],
-    [
-     {
-      "state": "absent",
-      "why": null
-     },
-     1
     ],
     [
      "power bi",
@@ -1545,13 +1686,6 @@
     [
      "r",
      2
-    ],
-    [
-     {
-      "state": "absent",
-      "why": null
-     },
-     1
     ],
     [
      "power bi",
@@ -1590,13 +1724,6 @@
     ],
     [
      "tableau",
-     1
-    ],
-    [
-     {
-      "state": "absent",
-      "why": null
-     },
      1
     ],
     [

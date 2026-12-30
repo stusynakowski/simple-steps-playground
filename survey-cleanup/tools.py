@@ -64,6 +64,16 @@ def split_choices(tools_used: str | None) -> list[str]:
     return [c.strip().lower() for c in str(tools_used or "").split(";") if c.strip()]
 
 
+@simple_step_tool(category="Clean")
+def is_answered(choice: str | None) -> bool:
+    """Whether there is an answer at all.
+
+    Args:
+        choice: one choice, or a gap.
+    """
+    return not pd.isna(choice)
+
+
 @simple_step_tool(category="Summarize")
 def average(values: list[float]) -> float:
     """The average of a column, or of each group of it.
