@@ -1,0 +1,16 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "make-table-direct",
+  "name": "Make Table — Direct Creation",
+  "meta": {
+    "about": "The app's fixture workflow 'Make Table — Direct Creation'.",
+    "made_from": "simple_steps_core.examples: make-table-direct"
+  },
+  "steps": [
+    {
+      "name": "step_table",
+      "expression": "make_table[mod.source()](rows='[{\"product\":\"apple\",\"qty\":10,\"price\":1.5},{\"product\":\"banana\",\"qty\":6,\"price\":0.75},{\"product\":\"cherry\",\"qty\":100,\"price\":3.0}]')"
+    }
+  ]
+}

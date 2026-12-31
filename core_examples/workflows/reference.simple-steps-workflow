@@ -1,0 +1,40 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "reference",
+  "name": "Reference: what a good agent builds",
+  "meta": {
+    "about": "The app's agent_demo reference workflow, from the orders tools, without the agent.",
+    "made_from": "simple_steps_core.examples: reference"
+  },
+  "steps": [
+    {
+      "name": "orders",
+      "expression": "sample_orders[mod.source()]()"
+    },
+    {
+      "name": "totals",
+      "expression": "line_total[mod.map(), mod.name(to=\"total\")](wf[\"orders\"])"
+    },
+    {
+      "name": "with_totals",
+      "expression": "zip_(wf[\"orders\"], wf[\"totals\"])"
+    },
+    {
+      "name": "large",
+      "expression": "is_large_order[mod.filter()](wf[\"with_totals\"], threshold=100)"
+    },
+    {
+      "name": "ranked",
+      "expression": "mod.sort(by=\"total\", ascending=False)(wf[\"large\"])"
+    },
+    {
+      "name": "per_city",
+      "expression": "wf[\"with_totals\"][\"total\"].sum(by=wf[\"with_totals\"][\"city\"])"
+    },
+    {
+      "name": "months",
+      "expression": "month_of[mod.map(), mod.name(to=\"month\")](wf[\"orders\"])"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "run-feedback",
+  "name": "Run feedback",
+  "meta": {
+    "about": "What a run reports beyond its output: a hidden column, failed rows, caught rows.",
+    "made_from": "simple_steps_core.examples: run-feedback"
+  },
+  "steps": [
+    {
+      "name": "cities",
+      "expression": "rf_cities[mod.source()]()"
+    },
+    {
+      "name": "paris",
+      "expression": "rf_greet[mod.map()](wf[\"cities\"], city=\"Paris\")"
+    },
+    {
+      "name": "greeted",
+      "expression": "rf_greet[mod.map()](wf[\"cities\"])"
+    },
+    {
+      "name": "boom",
+      "expression": "rf_boom[mod.map()](wf[\"cities\"])"
+    },
+    {
+      "name": "caught",
+      "expression": "rf_boom[mod.map(), mod.try_except()](wf[\"cities\"])"
+    },
+    {
+      "name": "caught_zero",
+      "expression": "rf_boom[mod.map(), mod.try_except(default=0)](wf[\"cities\"])"
+    }
+  ]
+}

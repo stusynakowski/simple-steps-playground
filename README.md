@@ -100,6 +100,31 @@ data is kept small for the same reason.
 
 To try a local copy instead: `pip install -e ../simple-steps-core -e ../Simple_Steps`.
 
+## Test each part on its own
+
+`tests/` runs core's own example workflows through each part of Simple Steps, so a wrong answer
+points at the part that gave it:
+
+| File | Tests | How |
+|---|---|---|
+| `test_core.py` | core | runs the examples with no app, saves and reloads them, changes them step by step, and checks that mistakes say why |
+| `test_app.py` | the app | the same examples through a running server |
+| `test_agent.py` | the agent's builder | a scripted model's formulas, checked by core. Not the copilot in the app, which can't use core 2.0 tools yet |
+| `test_ui.py` | the screen | two examples opened and run in Chrome |
+| `test_playground.py` | this repo | the recorded results against the goals |
+
+```bash
+pip install -r requirements-test.txt
+pytest                         # all of it: two to three minutes
+pytest tests/test_core.py      # core only: under a minute
+```
+
+If `test_core.py` fails, look in core. If only `test_app.py` fails, look in the app.
+A test marked as an expected failure is a known problem. When the problem is fixed, the test fails to
+say so: remove its mark.
+
+The examples are in [core_examples](core_examples/), which other tests can import too.
+
 ## Add a use case
 
 ```

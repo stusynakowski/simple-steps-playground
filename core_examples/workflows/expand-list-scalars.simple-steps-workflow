@@ -1,0 +1,20 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "expand-list-scalars",
+  "name": "Expand — List of Scalars",
+  "meta": {
+    "about": "The app's fixture workflow 'Expand — List of Scalars'.",
+    "made_from": "simple_steps_core.examples: expand-list-scalars"
+  },
+  "steps": [
+    {
+      "name": "step_var",
+      "expression": "[1, 2, 3, 4, 5]"
+    },
+    {
+      "name": "step_expand",
+      "expression": "expand_cell[mod.pipe()](wf[\"step_var\"])"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "resources",
+  "name": "Resources",
+  "meta": {
+    "about": "The app's dummy_llm example: resources as arguments, bound tools on named instances, a ready-made resource with a saved override.",
+    "made_from": "simple_steps_core.examples: resources"
+  },
+  "steps": [
+    {
+      "name": "readings",
+      "expression": "to_rows[mod.source()](data=\"{\\\"city\\\": [\\\"SF\\\", \\\"NYC\\\", \\\"SF\\\", \\\"LA\\\"], \\\"n\\\": [1, 2, 3, 2]}\")"
+    },
+    {
+      "name": "notes",
+      "expression": "to_rows[mod.source()](data=\"{\\\"text\\\": [\\\"a\\\", \\\"b\\\"]}\")"
+    },
+    {
+      "name": "keys",
+      "expression": "mod.rename(columns={\"city\": \"key\"})(wf[\"readings\"])"
+    },
+    {
+      "name": "regions",
+      "expression": "enrich[mod.map()](wf[\"readings\"], db=res[\"db\"])"
+    },
+    {
+      "name": "summaries",
+      "expression": "summarize[mod.map()](wf[\"notes\"], llm=res[\"llm\"])"
+    },
+    {
+      "name": "tiny_summaries",
+      "expression": "summarize[mod.map()](wf[\"notes\"], res[\"tiny\"])"
+    },
+    {
+      "name": "regions_bound",
+      "expression": "res[\"db\"].lookup[mod.map()](wf[\"keys\"])"
+    },
+    {
+      "name": "hello",
+      "expression": "res[\"llm\"].complete[mod.source()](prompt=\"hi\")"
+    },
+    {
+      "name": "region_table",
+      "expression": "zip_(wf[\"readings\"], wf[\"regions\"])"
+    },
+    {
+      "name": "house_summaries",
+      "expression": "summarize[mod.map()](wf[\"notes\"], llm=res[\"house_llm\"])"
+    }
+  ],
+  "resources": {
+    "db": {
+      "source": "defined",
+      "type": "FakeDB",
+      "settings": {}
+    },
+    "llm": {
+      "source": "defined",
+      "type": "FakeLLM",
+      "settings": {
+        "model": "fake-1"
+      }
+    },
+    "tiny": {
+      "source": "defined",
+      "type": "TinyLLM",
+      "settings": {
+        "model": "tiny-1"
+      }
+    },
+    "house_llm": {
+      "source": "loaded",
+      "type": "FakeLLM",
+      "overrides": {
+        "model": "house-2"
+      }
+    }
+  }
+}

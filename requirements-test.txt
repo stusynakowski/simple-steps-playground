@@ -1,0 +1,7 @@
+# What the tests need besides requirements.txt.
+pytest>=8
+pytest-xdist
+# tests/test_agent.py is skipped without it
+simple-steps-agent @ git+https://github.com/stusynakowski/simple-steps-agent.git
+# tests/test_ui.py drives the Chrome that is installed, and is skipped without either
+playwright

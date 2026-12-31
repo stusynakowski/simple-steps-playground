@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 .simple_steps/
 .simple_steps_cache/
+.pytest_cache/
+core_examples/projects/

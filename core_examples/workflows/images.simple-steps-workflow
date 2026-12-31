@@ -1,0 +1,73 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "images",
+  "name": "Images",
+  "meta": {
+    "about": "The app's image_processing example: a folder of images as a resource, images in cells, filters and sorts over them.",
+    "made_from": "simple_steps_core.examples: images"
+  },
+  "steps": [
+    {
+      "name": "files",
+      "expression": "res[\"image_directory\"].files[mod.source()]()"
+    },
+    {
+      "name": "images",
+      "expression": "res[\"image_directory\"].load[mod.map(), mod.name(to=\"image\")](wf[\"files\"])"
+    },
+    {
+      "name": "widths",
+      "expression": "image_width[mod.map(), mod.name(to=\"width\")](wf[\"images\"])"
+    },
+    {
+      "name": "brightness",
+      "expression": "mean_brightness[mod.map(), mod.name(to=\"brightness\")](wf[\"images\"])"
+    },
+    {
+      "name": "colors",
+      "expression": "average_color[mod.map(), mod.name(to=\"color\")](wf[\"images\"])"
+    },
+    {
+      "name": "named",
+      "expression": "zip_(wf[\"files\"], wf[\"images\"])"
+    },
+    {
+      "name": "dark",
+      "expression": "is_dark[mod.filter()](wf[\"named\"], threshold=80)"
+    },
+    {
+      "name": "bright_by_file",
+      "expression": "zip_(wf[\"files\"], wf[\"brightness\"])"
+    },
+    {
+      "name": "brightest",
+      "expression": "mod.sort(by=\"brightness\", ascending=False)(wf[\"bright_by_file\"])"
+    },
+    {
+      "name": "grey",
+      "expression": "to_grayscale[mod.map(), mod.name(to=\"grey\")](wf[\"images\"])"
+    },
+    {
+      "name": "negatives",
+      "expression": "invert[mod.map(), mod.name(to=\"negative\")](wf[\"images\"])"
+    },
+    {
+      "name": "thumbs",
+      "expression": "thumbnail[mod.map(), mod.name(to=\"thumb\")](wf[\"images\"], size=32)"
+    },
+    {
+      "name": "strip",
+      "expression": "film_strip[mod.collapse()](wf[\"thumbs\"])"
+    }
+  ],
+  "resources": {
+    "image_directory": {
+      "source": "defined",
+      "type": "ImageDirectory",
+      "settings": {
+        "path": "sample_images"
+      }
+    }
+  }
+}

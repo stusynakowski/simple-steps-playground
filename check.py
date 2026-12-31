@@ -33,10 +33,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 
 import goals
-from playground import ROOT, free_port, server_command, use_cases
+from playground import ROOT, free_port, serve_command, use_cases
 
 #: servers running at once: enough to be quick, few enough for a laptop
 AT_ONCE = min(4, os.cpu_count() or 1)
@@ -97,6 +98,11 @@ def run_workflow(browser: Browser, project: str, name: str) -> dict:
     doc = {k: v for k, v in saved.items() if k not in dropped and v is not None}
     doc["steps"] = [{"step_id": s["step_id"], "label": s["label"], "formula": s["formula"]}
                     for s in saved["steps"]]
+    return run_document(browser, name, doc)
+
+
+def run_document(browser: Browser, name: str, doc: dict) -> dict:
+    """Workflow *doc*, as the browser holds it, opened and run: each step's status and table."""
     key = f"check-{name}"
     opened = browser.post("/api/workflow/open", {"workflow_key": key, "workflow": doc})
     if opened.get("engine") != "2.0":
@@ -125,28 +131,26 @@ def workflows(name: str) -> list[str]:
     return sorted(p.name.removesuffix(ending) for p in (ROOT / name / "workflows").glob(f"*{ending}"))
 
 
-def run_on_server(name: str, workflow: str) -> dict:
-    """Workflow *workflow* of use case *name*, on a server of its own."""
+@contextmanager
+def serving(app_file: Path):
+    """A server of its own for the app in *app_file*, stopped at the end: its Browser."""
     port = free_port()
     with tempfile.TemporaryFile("w+") as log:
-        server = subprocess.Popen(server_command(name, port), cwd=ROOT,
+        server = subprocess.Popen(serve_command(app_file, port), cwd=ROOT,
                                   stdout=log, stderr=subprocess.STDOUT)
         try:
             browser = Browser(f"http://127.0.0.1:{port}")
             deadline = time.monotonic() + 60
             while True:
                 try:
-                    projects = browser.get("/api/projects")
+                    browser.get("/api/projects")
                     break
                 except (urllib.error.URLError, ConnectionError):
                     if server.poll() is not None or time.monotonic() > deadline:
                         log.seek(0)
                         raise RuntimeError(f"the server didn't start:\n{log.read()[-3000:]}") from None
                     time.sleep(0.1)
-            project = next((p["id"] for p in projects if workflow in p["pipelines"]), None)
-            if project is None:
-                raise RuntimeError(f"the app doesn't list {workflow}")
-            return run_workflow(browser, project, workflow)
+            yield browser
         finally:
             server.terminate()
             try:
@@ -154,6 +158,20 @@ def run_on_server(name: str, workflow: str) -> dict:
             except subprocess.TimeoutExpired:
                 server.kill()
                 server.wait()
+
+
+def project_of(browser: Browser, workflow: str) -> str:
+    """The project the app lists *workflow* in."""
+    project = next((p["id"] for p in browser.get("/api/projects") if workflow in p["pipelines"]), None)
+    if project is None:
+        raise RuntimeError(f"the app doesn't list {workflow}")
+    return project
+
+
+def run_on_server(name: str, workflow: str) -> dict:
+    """Workflow *workflow* of use case *name*, on a server of its own."""
+    with serving(ROOT / name / "app.py") as browser:
+        return run_workflow(browser, project_of(browser, workflow), workflow)
 
 
 def differences(got: dict, expected: dict) -> list[str]:

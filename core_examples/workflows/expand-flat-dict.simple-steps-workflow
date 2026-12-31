@@ -1,0 +1,20 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "expand-flat-dict",
+  "name": "Expand — Flat Dictionary",
+  "meta": {
+    "about": "The app's fixture workflow 'Expand — Flat Dictionary'.",
+    "made_from": "simple_steps_core.examples: expand-flat-dict"
+  },
+  "steps": [
+    {
+      "name": "step_var",
+      "expression": "{'name': 'alice', 'age': 30, 'active': True}"
+    },
+    {
+      "name": "step_expand",
+      "expression": "expand_cell[mod.pipe()](wf[\"step_var\"])"
+    }
+  ]
+}

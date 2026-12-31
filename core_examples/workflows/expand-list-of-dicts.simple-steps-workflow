@@ -1,0 +1,20 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "expand-list-of-dicts",
+  "name": "Expand — List of Flat Dicts",
+  "meta": {
+    "about": "The app's fixture workflow 'Expand — List of Flat Dicts'.",
+    "made_from": "simple_steps_core.examples: expand-list-of-dicts"
+  },
+  "steps": [
+    {
+      "name": "step_var",
+      "expression": "[{'name': 'alice', 'score': 90}, {'name': 'bob', 'score': 75}, {'name': 'carol', 'score': 88}]"
+    },
+    {
+      "name": "step_expand",
+      "expression": "expand_cell[mod.pipe()](wf[\"step_var\"])"
+    }
+  ]
+}

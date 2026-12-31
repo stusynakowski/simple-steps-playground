@@ -47,9 +47,9 @@ def free_port(wanted: int = 0) -> int:
                 wanted += 1
 
 
-def server_command(name: str, port: int, browser: bool = False) -> list[str]:
-    """The command that serves use case *name*: ``simple-steps run <name>/app.py``."""
-    return [sys.executable, "-m", "simple_steps", "run", str(ROOT / name / "app.py"),
+def serve_command(app_file: Path, port: int, browser: bool = False) -> list[str]:
+    """The command that serves the app in *app_file*: ``simple-steps run <app_file>``."""
+    return [sys.executable, "-m", "simple_steps", "run", str(app_file),
             "--port", str(port), *([] if browser else ["--no-browser"])]
 
 
@@ -79,7 +79,7 @@ def main() -> int:
         for name in names:
             port = free_port(port)
             print(f"  {name}: http://localhost:{port}", flush=True)
-            servers.append(subprocess.Popen(server_command(name, port, not args.no_browser), cwd=ROOT))
+            servers.append(subprocess.Popen(serve_command(ROOT / name / "app.py", port, not args.no_browser), cwd=ROOT))
             port += 1
         while any(s.poll() is None for s in servers):
             time.sleep(0.5)

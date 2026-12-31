@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "rich-cells",
+  "name": "Rich cells",
+  "meta": {
+    "about": "The app's plotly_charts example: images, tables and a Plotly figure in cells.",
+    "made_from": "simple_steps_core.examples: rich-cells"
+  },
+  "steps": [
+    {
+      "name": "readings",
+      "expression": "to_rows[mod.source()](data=\"{\\\"city\\\": [\\\"SF\\\", \\\"NYC\\\", \\\"SF\\\", \\\"LA\\\"], \\\"n\\\": [1, 2, 3, 2]}\")"
+    },
+    {
+      "name": "swatches",
+      "expression": "swatch[mod.map(), mod.name(to=\"swatch\")](wf[\"readings\"])"
+    },
+    {
+      "name": "bright",
+      "expression": "brightness[mod.map(), mod.name(to=\"brightness\")](wf[\"swatches\"])"
+    },
+    {
+      "name": "profiles",
+      "expression": "profile[mod.map(), mod.name(to=\"profile\")](wf[\"readings\"])"
+    },
+    {
+      "name": "chart",
+      "expression": "city_chart[mod.source()](cities=[\"SF\", \"NYC\", \"LA\"], counts=[2, 1, 1])"
+    }
+  ]
+}

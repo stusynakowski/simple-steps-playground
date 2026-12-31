@@ -1,0 +1,20 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "select-columns",
+  "name": "Select Columns",
+  "meta": {
+    "about": "The app's fixture workflow 'Select Columns'.",
+    "made_from": "simple_steps_core.examples: select-columns"
+  },
+  "steps": [
+    {
+      "name": "step_table",
+      "expression": "make_table[mod.source()](rows='[{\"name\":\"alice\",\"score\":90,\"age\":30},{\"name\":\"bob\",\"score\":75,\"age\":25},{\"name\":\"carol\",\"score\":88,\"age\":28}]')"
+    },
+    {
+      "name": "step_select_columns",
+      "expression": "mod.select(columns=[\"name\", \"score\"])(wf[\"step_table\"])"
+    }
+  ]
+}

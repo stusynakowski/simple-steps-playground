@@ -152,6 +152,11 @@ def time_limit() -> str:
     return "" if status == "completed" else f"{status}: {problems}"
 
 
+def setting_given_a_step() -> str:
+    status, problems, _ = last_step(("sorted", 'mod.sort(by=wf["t"])(wf["t"])'))
+    return "" if status == "invalid" and problems else f"{status}: {problems}"
+
+
 #: what should work, where the fix belongs, how the examples get by, the check
 ISSUES = [
     ("a step deep in a workflow runs about as fast as an early one",
@@ -170,6 +175,9 @@ ISSUES = [
      "app", "core's decorators, in support-inbox and photo-qc", app_decorator_on_a_resource),
     ("mod.timeout(seconds=...)",
      "app: its core pin", "not used here", time_limit),
+    ('a setting given a step, mod.sort(by=wf["t"]), is refused as other mistakes are: kept, saying why',
+     "core, which raises; and the app, which opens the workflow without the step and doesn't say so",
+     "not used here", setting_given_a_step),
 ]
 
 

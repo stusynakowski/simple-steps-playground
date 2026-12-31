@@ -1,0 +1,89 @@
+{
+  "format_version": 2,
+  "core": "2.0",
+  "id": "resource-kinds",
+  "name": "Resource kinds",
+  "meta": {
+    "about": "One resource of every kind, for the resource column, and a ready-made locked one.",
+    "made_from": "simple_steps_core.examples: resource-kinds"
+  },
+  "steps": [
+    {
+      "name": "cities",
+      "expression": "to_rows[mod.source()](data=\"{\\\"city\\\": [\\\"SF\\\", \\\"NYC\\\", \\\"LA\\\"]}\")"
+    },
+    {
+      "name": "regions",
+      "expression": "res[\"db\"].lookup[mod.map()](wf[\"cities\"])"
+    },
+    {
+      "name": "temps",
+      "expression": "res[\"weather\"].temperature[mod.map()](wf[\"cities\"])"
+    },
+    {
+      "name": "paths",
+      "expression": "to_rows[mod.source()](data=\"{\\\"path\\\": [\\\"readme.txt\\\", \\\"todo.txt\\\"]}\")"
+    },
+    {
+      "name": "texts",
+      "expression": "res[\"files\"].read[mod.map()](wf[\"paths\"])"
+    },
+    {
+      "name": "sizes",
+      "expression": "res[\"files\"].size[mod.map()](wf[\"paths\"])"
+    },
+    {
+      "name": "numbers",
+      "expression": "to_rows[mod.source()](data=\"{\\\"x\\\": [1, 2, 3]}\")"
+    },
+    {
+      "name": "squares",
+      "expression": "res[\"pool\"].square[mod.map()](wf[\"numbers\"])"
+    },
+    {
+      "name": "pool_info",
+      "expression": "res[\"pool\"].whoami[mod.source()]()"
+    },
+    {
+      "name": "answer",
+      "expression": "res[\"llm\"].complete[mod.source()](prompt=\"hello\")"
+    },
+    {
+      "name": "policy",
+      "expression": "res[\"shared_fs\"].read[mod.source()](path=\"policy.txt\")"
+    }
+  ],
+  "resources": {
+    "db": {
+      "source": "defined",
+      "type": "CityDB",
+      "settings": {}
+    },
+    "files": {
+      "source": "defined",
+      "type": "MemoryFS",
+      "settings": {}
+    },
+    "pool": {
+      "source": "defined",
+      "type": "WorkerPool",
+      "settings": {
+        "workers": 2
+      }
+    },
+    "llm": {
+      "source": "defined",
+      "type": "EchoLLM",
+      "settings": {
+        "model": "echo-1"
+      }
+    },
+    "weather": {
+      "source": "defined",
+      "type": "WeatherAPI",
+      "settings": {
+        "units": "C"
+      }
+    }
+  }
+}
