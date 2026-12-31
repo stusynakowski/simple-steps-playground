@@ -1,3 +1,4 @@
-# The newest work, core 2.0 included, is on this branch; main still has core 1.x,
-# which can't open these workflows. Change it to main once the branch is merged.
-simple-steps[media] @ git+https://github.com/stusynakowski/Simple_Steps.git@function-data-ui
+# Pinned to the Simple Steps commit these use cases were last checked against
+# (core 2.0.0a6). Bump it after `python scripts/playground_check.py` passes in
+# the Simple_Steps repo; a branch name here would drift.
+simple-steps[media] @ git+https://github.com/stusynakowski/Simple_Steps.git@a150d3dfe7cfecc38fed24138ad3cfe81ce4a86d
